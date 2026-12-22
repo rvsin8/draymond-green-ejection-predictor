@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {deriveView,validateSnapshot,getAuthorizedSnapshot,readSnapshotText,validateUrl,SCHEDULE_STALE_MS,REPORT_STALE_MS} from "../src/app/schedule.mjs";
+const now = Date.parse("2030-01-02T00:00:00Z");
+const clone=()=>({schema:1,kind:"test-only",subject:"Draymond Green",team:"TST",source:{provider:"TEST ONLY",url:"https://fixture.example/schedule",retrievedAt:new Date(now).toISOString()},coverage:{startAt:"2030-01-01T00:00:00Z",endAt:"2030-01-10T00:00:00Z"},games:[{id:"fixture-game",startAt:"2030-01-03T00:00:00Z",home:"TST",away:"TST2",status:"scheduled"}],reports:[{gameId:"fixture-game",status:"questionable",sourceUrl:"https://fixture.example/report",reportedAt:new Date(now).toISOString()}]});
+const normalize=x=>validateSnapshot(x,{now,allowFixture:true});
+test("empty source unavailable",()=>assert.equal(deriveView(null,now).state,"missing"));
+test("actual fixture parsed only in explicit test harness; rejected in UI",()=>{assert.equal(normalize(clone()).games.length,1);assert.throws(()=>validateSnapshot(clone(),{now}),/Test-only/)});
+test("schedule next and report context, no prediction value",()=>{const v=deriveView(normalize(clone()),now);assert.equal(v.state,"observed");assert.equal(v.next.id,"fixture-game");assert.equal(v.report.status,"questionable");assert.ok(!("probability" in v.next));});
+test("schedule stale clears next and report",()=>{const v=deriveView(normalize(clone()),now+SCHEDULE_STALE_MS+1);assert.equal(v.state,"stale");assert.equal(v.next,null);assert.equal(v.report,null)});
+test("expired report is not shown",()=>{const v=deriveView(normalize(clone()),now+REPORT_STALE_MS+1);assert.equal(v.reportState,"stale");assert.equal(v.report,null)});
+test("outside coverage",()=>{const v=deriveView(normalize(clone()),now-86400001);assert.equal(v.state,"out_of_coverage");assert.equal(v.next,null)});
+test("no hypothetical games when input games empty",()=>{const x=clone();x.games=[];x.reports=[];const v=deriveView(normalize(x),now);assert.equal(v.next,null);assert.equal(v.games.length,0)});
+test("malformed and out of scope snapshots rejected",()=>{for(const edit of [x=>x.games[0].home="OTHER",x=>x.games[0].probability=82,x=>x.games.push({...x.games[0]}),x=>x.source.retrievedAt="2030-02-30T00:00:00Z",x=>x.games[0].startAt="2030-01-20T00:00:00Z",x=>x.reports[0].status="guaranteed",x=>x.subject="Other Player",x=>x.source.retrievedAt="2030-02-01T00:00:00Z"]){const x=clone();edit(x);assert.throws(()=>normalize(x))}});
+test("bad source URL refused",()=>{for(const s of ["http://example.org","https://u:p@example.org","https://example.org?secret=redacted","javascript:alert(1)"])assert.throws(()=>validateUrl(s))});
+test("source fetch validates payload and fails closed on HTTP/format",async()=>{const x=clone(); // source fetch respects test-only rejection, no fabricated data loaded
+const success=async()=>new Response(JSON.stringify(x),{headers:{'content-type':'application/json'}});
+await assert.rejects(getAuthorizedSnapshot("https://fixture.example/feed",{fetcher:success,now}),/Test-only/);
+await assert.rejects(getAuthorizedSnapshot("https://fixture.example/feed",{fetcher:async()=>new Response('bad',{status:503}),now}),/503/);
+await assert.rejects(getAuthorizedSnapshot("https://fixture.example/feed",{fetcher:async()=>new Response('bad'),now}),/did not provide JSON/);
+await assert.rejects(getAuthorizedSnapshot("https://fixture.example/feed",{fetcher:async()=>new Response('bad',{headers:{'content-type':'application/json','content-length':'2000000'}}),now}),/1 MB/);
+await assert.rejects(getAuthorizedSnapshot("https://fixture.example/feed",{fetcher:async()=>new Response('x'.repeat(1048577),{headers:{'content-type':'application/json'}}),now}),/1 MB/);
+assert.throws(()=>readSnapshotText('{bad',now));
+});

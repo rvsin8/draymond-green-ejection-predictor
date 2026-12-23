@@ -1,0 +1,141 @@
+{
+ "target": "ejection_rest_of_game",
+ "selected": {
+  "logit": {
+   "C": 0.001,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   }
+  },
+  "lightgbm": {
+   "params": {
+    "num_leaves": 7,
+    "min_data_in_leaf": 5000
+   },
+   "rounds": 250,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   }
+  }
+ },
+ "search_log": [
+  {
+   "model": "logit",
+   "C": 0.001,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.012535696206783407,
+   "brier": 0.0019023207934196053,
+   "pr_auc": 0.010917921239430719,
+   "mean_prediction": 0.0017565491488883219
+  },
+  {
+   "model": "logit",
+   "C": 0.01,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.012543438209900079,
+   "brier": 0.0019027150708497698,
+   "pr_auc": 0.010418947182244452,
+   "mean_prediction": 0.0017982843495741808
+  },
+  {
+   "model": "logit",
+   "C": 0.1,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.01254943401171513,
+   "brier": 0.0019028579038442323,
+   "pr_auc": 0.010309330898753884,
+   "mean_prediction": 0.0017977707887647388
+  },
+  {
+   "model": "lightgbm",
+   "params": {
+    "num_leaves": 7,
+    "min_data_in_leaf": 1000
+   },
+   "rounds": 225,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.012455156426455604,
+   "brier": 0.0019013466508143917,
+   "pr_auc": 0.011596041336899003,
+   "mean_prediction": 0.0018305999523156632
+  },
+  {
+   "model": "lightgbm",
+   "params": {
+    "num_leaves": 7,
+    "min_data_in_leaf": 5000
+   },
+   "rounds": 250,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.01245312034004599,
+   "brier": 0.0019012893908987034,
+   "pr_auc": 0.011867122585613786,
+   "mean_prediction": 0.0018552869803178332
+  },
+  {
+   "model": "lightgbm",
+   "params": {
+    "num_leaves": 15,
+    "min_data_in_leaf": 2000
+   },
+   "rounds": 150,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.012484628566952512,
+   "brier": 0.0019014723028170537,
+   "pr_auc": 0.011922893812596288,
+   "mean_prediction": 0.001770392675475875
+  },
+  {
+   "model": "lightgbm",
+   "params": {
+    "num_leaves": 31,
+    "min_data_in_leaf": 2000
+   },
+   "rounds": 125,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.1
+   },
+   "log_loss": 0.012503723272368926,
+   "brier": 0.0019016430297942703,
+   "pr_auc": 0.011935955664169535,
+   "mean_prediction": 0.001772820145682614
+  },
+  {
+   "model": "lightgbm",
+   "params": {
+    "num_leaves": 7,
+    "min_data_in_leaf": 5000
+   },
+   "rounds": 200,
+   "imbalance": {
+    "kind": "downsample",
+    "keep": 0.03
+   },
+   "log_loss": 0.012525428876090785,
+   "brier": 0.0019024558747007976,
+   "pr_auc": 0.010317478528415086,
+   "mean_prediction": 0.0018145915449371867
+  }
+ ]
+}

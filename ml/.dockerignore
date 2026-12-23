@@ -1,0 +1,10 @@
+# Only what the API needs; data/ alone is 600 MB.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!data_manifest.json
+!src
+!artifacts
+!reports
+**/__pycache__

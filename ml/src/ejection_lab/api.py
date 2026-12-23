@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import unicodedata
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
@@ -521,11 +522,18 @@ def ingame_scenario(body: InGameScenario) -> ScenarioResult:
     return _score(config.INGAME_TARGET, rows, minute["state_frequency"]["base_rate"], NOTE)
 
 
+@asynccontextmanager
+async def _load_first(app: FastAPI):
+    store()  # mismatched artifacts stop the process here, before any request is served
+    yield
+
+
 def create_app() -> FastAPI:
     app = FastAPI(
         title="NBA Ejection Lab API",
         version=__version__,
         description=__doc__ + "\n\n" + DISCLAIMER,
+        lifespan=_load_first,
     )
     origins = os.environ.get("EJECTION_LAB_CORS_ORIGINS", "http://localhost:5173")
     app.add_middleware(

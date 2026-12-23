@@ -14,7 +14,7 @@ if not (config.ARTIFACT_DIR / "tables").exists():
 from fastapi.testclient import TestClient
 
 from ejection_lab import api as api_module
-from ejection_lab.api import app, store
+from ejection_lab.api import app, create_app, store
 from ejection_lab.export import ArtifactMismatch, check_manifest
 from ejection_lab.report import write_markdown
 
@@ -212,6 +212,15 @@ def test_tampered_or_stale_artifacts_are_refused(tmp_path, monkeypatch, victim):
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(ArtifactMismatch, match=victim):
         check_manifest()
+
+
+def test_mismatched_artifacts_stop_the_server_before_it_serves(monkeypatch):
+    def refuse():
+        raise ArtifactMismatch("stale")
+
+    monkeypatch.setattr("ejection_lab.api.store", refuse)
+    with pytest.raises(ArtifactMismatch), TestClient(create_app()):
+        pass
 
 
 def test_only_ejection_models_use_the_daily_update_and_say_so():

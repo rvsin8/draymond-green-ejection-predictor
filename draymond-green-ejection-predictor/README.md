@@ -20,6 +20,8 @@ npm run dev
 ```
 
 The dev server proxies `/api` to `http://localhost:8000`. Set `EJECTION_LAB_API` to point it elsewhere.
+A production build calls the API on its own address unless `VITE_API_URL` names another; see
+[hosting](../docs/HOSTING.md).
 
 ```bash
 npm run typecheck

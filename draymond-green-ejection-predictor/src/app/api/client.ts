@@ -14,7 +14,7 @@ import type {
   TopGame,
 } from './types';
 
-const BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`;
+const BASE = `${(import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')}/api/v1`;
 
 export class ApiError extends Error {
   constructor(

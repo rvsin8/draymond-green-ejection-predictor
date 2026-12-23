@@ -104,6 +104,11 @@ cd draymond-green-ejection-predictor && npm ci && npm run build
 cd ml && EJECTION_LAB_STATIC=../draymond-green-ejection-predictor/dist uv run uvicorn ejection_lab.api:app --port 8000
 ```
 
+## Put it online
+
+[`docs/HOSTING.md`](docs/HOSTING.md) covers hosting the API in a container and connecting the Netlify
+frontend to it.
+
 ## Rebuild the data and models
 
 ```bash

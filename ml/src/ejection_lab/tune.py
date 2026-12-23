@@ -35,6 +35,7 @@ def tune(rows: pl.DataFrame, target: str) -> dict:
     y = valid[f"y_{target}"].to_numpy()
     ingame = target == config.INGAME_TARGET
     log: list[dict] = []
+    seen: dict[str, float] = {}  # a second search stage revisits the first's winner
 
     def score(name: str, params: dict, p) -> float:
         entry = {
@@ -48,14 +49,16 @@ def tune(rows: pl.DataFrame, target: str) -> dict:
         return entry["log_loss"]
 
     def search(name: str, grid: list[dict]) -> dict:
-        scored = [
-            (score(name, g, build_model(name, target, {name: g}).fit(train).predict(valid)), i)
-            for i, g in enumerate(grid)
-        ]
-        return grid[min(scored)[1]]
+        losses = []
+        for g in grid:
+            key = json.dumps([name, g], sort_keys=True)
+            if key not in seen:
+                p = build_model(name, target, {name: g}).fit(train).predict(valid)
+                seen[key] = score(name, g, p)
+            losses.append(seen[key])
+        return grid[losses.index(min(losses))]
 
-    def search_trees(trees: list[dict], imbalances: list[dict]) -> dict:
-        best = (float("inf"), {})
+    def search_trees(trees: list[dict], imbalances: list[dict], best=(float("inf"), {})):
         for params in trees:
             for imb in imbalances:
                 model = LightGBM(
@@ -69,7 +72,7 @@ def tune(rows: pl.DataFrame, target: str) -> dict:
                 loss = score("lightgbm", candidate, model.predict(valid, rounds=rounds))
                 if loss < best[0]:
                     best = (loss, candidate)
-        return best[1]
+        return best
 
     down = {"kind": "downsample", "keep": 0.1}
     tuned: dict[str, dict] = {}
@@ -78,14 +81,14 @@ def tune(rows: pl.DataFrame, target: str) -> dict:
         fractions = [{"kind": "downsample", "keep": k} for k in (0.03, 0.1)]
         tuned["logit"] = search("logit", [{"C": c, "imbalance": down} for c in (1e-3, 1e-2, 0.1)])
         chosen = search_trees(TREES[1:], [down])
-        tuned["lightgbm"] = search_trees([chosen["params"]], fractions)
+        tuned["lightgbm"] = search_trees([chosen[1]["params"]], fractions[:1], chosen)[1]
     else:
         tuned["logit_context"] = search("logit_context", [{"C": c} for c in (1e-3, 1e-2, 0.1)])
-        tuned["logit_player"] = search("logit_player", [{"C": c} for c in (0.03, 0.1, 0.3, 1.0)])
+        tuned["logit_player"] = search("logit_player", [{"C": c} for c in (0.1, 0.3, 1.0, 3.0)])
         c = search("logit", [{"C": c, "imbalance": IMBALANCE[0]} for c in (1e-4, 1e-3, 1e-2, 0.1)])
         tuned["logit"] = search("logit", [{**c, "imbalance": i} for i in IMBALANCE])
         chosen = search_trees(TREES, IMBALANCE[:1])
-        tuned["lightgbm"] = search_trees([chosen["params"]], IMBALANCE)
+        tuned["lightgbm"] = search_trees([chosen[1]["params"]], IMBALANCE[1:], chosen)[1]
     return {"target": target, "selected": tuned, "search_log": log}
 
 

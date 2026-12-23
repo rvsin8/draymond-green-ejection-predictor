@@ -80,6 +80,7 @@ dependencies = [
     { name = "polars" },
     { name = "scikit-learn" },
     { name = "scipy" },
+    { name = "threadpoolctl" },
     { name = "uvicorn" },
 ]
 
@@ -98,6 +99,7 @@ requires-dist = [
     { name = "polars", specifier = ">=1.30" },
     { name = "scikit-learn", specifier = ">=1.10" },
     { name = "scipy", specifier = ">=1.14" },
+    { name = "threadpoolctl", specifier = ">=3.5" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
 

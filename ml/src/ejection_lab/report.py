@@ -46,14 +46,18 @@ def section(r: dict) -> list[str]:
             f"| {m['roc_auc']:.3f} | {_fmt(m['ece'])} |"
         )
     v = r["verdict"]
-    if v["improved"]:
-        won = [k for k, ok in v["improved"].items() if ok]
-        lost = [k for k, ok in v["improved"].items() if not ok]
-        text = "no demonstrated improvement."
-        if won:
-            text = f"better on {', '.join(won)} (95% interval excludes zero)"
-            text += f"; not demonstrated on {', '.join(lost)}." if lost else "."
-        lines += ["", f"**Verdict for `{v['model']}` vs `{ref}`:** {text}"]
+    if v["outcome"]:
+        parts = [
+            f"{word} on {', '.join(m for m, o in v['outcome'].items() if o == key)}"
+            for key, word in (
+                ("better", "better"),
+                ("worse", "worse"),
+                ("unclear", "no clear difference"),
+            )
+            if key in v["outcome"].values()
+        ]
+        lines += ["", f"**`{v['model']}` vs `{ref}`** (95% interval excludes zero): "
+                  f"{'; '.join(parts)}."]  # fmt: skip
     lines += [
         "", "Alert thresholds, fixed on validation and applied to test:", "",
         "| Rule | Flagged | Correct | Precision [95% CI] | Recall |",

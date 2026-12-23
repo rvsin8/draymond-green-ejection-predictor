@@ -27,6 +27,11 @@ from sklearn.linear_model import LogisticRegression
 from . import config, metrics
 from .features import CONTEXT_FEATURES, INGAME_FEATURES, MATCHUP_FEATURES, PREGAME_FEATURES
 
+# scikit-learn compares `tol` with the gradient of the *mean* loss. With 0.26%
+# positives spread over 2,000 players, one player's share of that gradient is
+# ~1e-5, so the default 1e-4 stops before any player effect is learned.
+TOL = 1e-7
+
 SHORT = {"ejection": "ej", "technical": "tech", "flagrant": "flag"}
 
 
@@ -170,7 +175,7 @@ class Logit:
         x = train.select(self.features).to_numpy()[rows].astype(np.float64)
         self.mean, scale = x.mean(0), x.std(0)
         self.scale = np.where(scale > 1e-9, scale, 1.0)
-        model = LogisticRegression(alpha=1 / self.C, max_iter=500, tol=1e-6)
+        model = LogisticRegression(alpha=1 / self.C, max_iter=2000, tol=TOL)
         model.fit((x - self.mean) / self.scale, y[rows], sample_weight=weight)
         self.coef = model.coef_[0]
         self.intercept = float(model.intercept_[0]) - offset
@@ -213,7 +218,10 @@ class LogitPlayer:
         self.mean, scale = x.mean(0), x.std(0)
         self.scale = np.where(scale > 1e-9, scale, 1.0)
         self.players = np.unique(train["person_id"].to_numpy())
-        self.model = LogisticRegression(alpha=1 / self.C, max_iter=300, tol=1e-4)
+        # Newton needs ~10 steps here; L-BFGS needs hundreds for the same optimum.
+        self.model = LogisticRegression(
+            alpha=1 / self.C, solver="newton-cholesky", max_iter=100, tol=TOL
+        )
         self.model.fit(self._design(train), train[f"y_{self.target}"].to_numpy())
         return self
 
@@ -272,7 +280,7 @@ class Platt:
     intercept: float = 0.0
 
     def fit(self, y: np.ndarray, p: np.ndarray) -> Platt:
-        model = LogisticRegression(alpha=1e-6, max_iter=200).fit(logit(p)[:, None], y)
+        model = LogisticRegression(alpha=1e-6, max_iter=500, tol=1e-10).fit(logit(p)[:, None], y)
         self.slope, self.intercept = float(model.coef_[0, 0]), float(model.intercept_[0])
         return self
 

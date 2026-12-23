@@ -5,8 +5,18 @@ import polars as pl
 import pytest
 
 from ejection_lab import backtest, config, export, metrics
+from ejection_lab.evaluate import verdict
 from ejection_lab.features import build_pregame, eligible
-from ejection_lab.models import Imbalance, Platt, PlayerEB, PlayerRate, build_model, logit, sigmoid
+from ejection_lab.models import (
+    Imbalance,
+    LogitPlayer,
+    Platt,
+    PlayerEB,
+    PlayerRate,
+    build_model,
+    logit,
+    sigmoid,
+)
 
 
 @pytest.fixture(scope="module")
@@ -69,6 +79,28 @@ def test_platt_recovers_a_known_distortion():
     distorted = sigmoid(0.5 * logit(truth) + 1)
     fixed = Platt().fit(y, distorted).predict(distorted)
     assert np.abs(fixed - truth).mean() < 0.01
+
+
+def test_calibrator_converges_on_rare_events():
+    """Regression: the default tolerance stopped early at a 0.3% base rate."""
+    rng = np.random.default_rng(0)
+    truth = rng.beta(0.5, 150, 200_000)
+    y = (rng.random(truth.size) < truth).astype(int)
+    distorted = sigmoid(0.7 * logit(truth) + 0.5)
+    assert Platt().fit(y, distorted).predict(distorted).mean() == pytest.approx(y.mean(), rel=1e-4)
+
+
+def test_player_effects_are_learned_for_rare_events():
+    """Regression: every per-player effect used to stay at ~0."""
+    rng = np.random.default_rng(0)
+    n_players, games = 500, 400
+    pid = np.repeat(np.arange(1, n_players + 1), games)
+    p = np.where(pid <= 10, 0.03, 0.002)
+    train = pl.DataFrame({"person_id": pid, "x": rng.normal(size=pid.size),
+                          "y_ejection": (rng.random(pid.size) < p).astype(int)})  # fmt: skip
+    one_each = train.unique("person_id").sort("person_id").with_columns(x=pl.lit(0.0))
+    fitted = LogitPlayer("ejection", ["x"], C=1.0).fit(train).predict(one_each)
+    assert fitted[:10].mean() > 5 * fitted[10:].mean()
 
 
 def test_calibrators_only_see_earlier_seasons(monkeypatch):
@@ -140,3 +172,12 @@ def test_splits_are_chronological_and_disjoint():
     assert max(config.BURN_IN_SEASONS) < min(config.TRAIN_SEASONS)
     assert max(config.TRAIN_SEASONS) < min(config.VALID_SEASONS)
     assert max(config.VALID_SEASONS) < min(config.TEST_SEASONS)
+
+
+def test_verdict_reports_worse_as_worse():
+    def model(ll, brier, ap):
+        cis = {"log_loss": ll, "brier": brier, "pr_auc": ap}
+        return {"m": {"intervals": {k: {"diff_vs_reference_ci95": v} for k, v in cis.items()}}}
+
+    result = verdict(model([-2, -1], [-1, 1], [-2, -1]), "m", "ref")
+    assert result["outcome"] == {"log_loss": "better", "brier": "unclear", "pr_auc": "worse"}

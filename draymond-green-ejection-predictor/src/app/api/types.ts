@@ -104,7 +104,8 @@ export interface InGameScenario {
 export interface Verdict {
   model: string;
   reference: string;
-  improved: Partial<Record<'log_loss' | 'brier' | 'pr_auc', boolean>>;
+  /** From the 95% interval of the paired difference on test seasons. */
+  outcome: Partial<Record<'log_loss' | 'brier' | 'pr_auc', 'better' | 'worse' | 'unclear'>>;
 }
 
 export interface Meta {

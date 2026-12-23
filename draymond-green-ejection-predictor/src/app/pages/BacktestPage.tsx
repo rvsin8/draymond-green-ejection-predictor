@@ -1,4 +1,4 @@
-import { Check, Minus } from 'lucide-react';
+import { Check, Minus, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { api, useApi } from '../api/client';
@@ -8,6 +8,11 @@ import { GRID, INK_MUTED, SERIES, SURFACE, niceScale } from '../lib/chart';
 import { MODEL_LABELS, TARGET_LABELS, percent, seasonLabel, shortDate } from '../lib/format';
 
 const METRIC_NAMES = { log_loss: 'log loss', brier: 'Brier score', pr_auc: 'PR-AUC' } as const;
+const OUTCOMES = {
+  better: { Icon: Check, color: 'text-green-400', text: 'better' },
+  worse: { Icon: X, color: 'text-red-400', text: 'worse' },
+  unclear: { Icon: Minus, color: 'text-slate-400', text: 'no clear difference' },
+} as const;
 const name = (m: string) => MODEL_LABELS[m] ?? m;
 
 export function BacktestPage() {
@@ -46,8 +51,10 @@ export function BacktestPage() {
 
 function Headline({ report }: { report: BacktestReport }) {
   const served = report.test.models[report.served_model];
-  const { improved } = report.verdict;
-  const entries = Object.entries(improved) as [keyof typeof METRIC_NAMES, boolean][];
+  const entries = Object.entries(report.verdict.outcome) as [
+    keyof typeof METRIC_NAMES,
+    keyof typeof OUTCOMES,
+  ][];
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -75,19 +82,18 @@ function Headline({ report }: { report: BacktestReport }) {
           the test seasons:
         </p>
         <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-          {entries.map(([metric, ok]) => (
-            <li key={metric} className="flex items-center gap-1.5">
-              {ok ? (
-                <Check className="w-4 h-4 text-green-400" aria-hidden />
-              ) : (
-                <Minus className="w-4 h-4 text-slate-400" aria-hidden />
-              )}
-              {METRIC_NAMES[metric]}: {ok ? 'better' : 'no clear difference'}
-            </li>
-          ))}
+          {entries.map(([metric, outcome]) => {
+            const { Icon, color, text } = OUTCOMES[outcome];
+            return (
+              <li key={metric} className="flex items-center gap-1.5">
+                <Icon className={`w-4 h-4 ${color}`} aria-hidden />
+                {METRIC_NAMES[metric]}: {text}
+              </li>
+            );
+          })}
         </ul>
         <p className="text-xs text-slate-400 mt-2">
-          “Better” means the 95% interval of the difference, resampling whole games, excludes zero.
+          “Better” and “worse” mean the 95% interval of the difference, resampling whole games, excludes zero.
         </p>
       </div>
     </div>

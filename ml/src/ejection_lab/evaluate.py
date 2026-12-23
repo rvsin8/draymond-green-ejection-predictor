@@ -55,14 +55,17 @@ def summarise(preds, target, cols, reference, reps) -> dict:
 
 
 def verdict(result: dict, model: str, reference: str) -> dict:
-    """Plain statement of whether `model` beat `reference` out of sample."""
+    """Did `model` beat `reference` out of sample? Based on 95% paired intervals."""
     if model == reference:
-        return {"model": model, "reference": reference, "improved": {}, "note": "same model"}
-    improved = {}
+        return {"model": model, "reference": reference, "outcome": {}}
+    outcome = {}
     for metric, sign in (("log_loss", -1), ("brier", -1), ("pr_auc", 1)):
         lo, hi = result[model]["intervals"][metric]["diff_vs_reference_ci95"]
-        improved[metric] = bool(hi < 0) if sign < 0 else bool(lo > 0)
-    return {"model": model, "reference": reference, "improved": improved}
+        if lo <= 0 <= hi:
+            outcome[metric] = "unclear"
+        else:
+            outcome[metric] = "better" if (lo > 0) == (sign > 0) else "worse"
+    return {"model": model, "reference": reference, "outcome": outcome}
 
 
 def thresholds(valid, test, target, col) -> list[dict]:

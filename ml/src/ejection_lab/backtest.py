@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+from threadpoolctl import threadpool_limits
 
 from . import config
 from .features import eligible
@@ -48,7 +49,8 @@ def _fold(args: tuple[str, str, int, dict, int]) -> pl.DataFrame:
     first = config.TRAIN_SEASONS[0]
     train = rows.filter(pl.col("season").is_between(first, season - 1)).collect()
     test = rows.filter(pl.col("season") == season).collect()
-    return fit_predict(eligible(train, range(first, season)), test, target, tuned, threads)
+    with threadpool_limits(threads):  # BLAS would otherwise use every core in every worker
+        return fit_predict(eligible(train, range(first, season)), test, target, tuned, threads)
 
 
 def rolling(path: Path, target: str, workers: int = 4) -> pl.DataFrame:

@@ -1,6 +1,7 @@
-import { X, TrendingUp, TrendingDown, Radio, AlertTriangle, Calendar, Flame, Activity } from 'lucide-react';
+import { X, TrendingUp, TrendingDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { KindBadge } from './Panel';
 import { RiskGauge } from './RiskGauge';
 import type { GameForecast } from './ForecastCard';
 
@@ -44,7 +45,7 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
   ];
 
   const changes = [
-    'Referee crew includes Scott Foster (+15% risk)',
+    'Example referee crew (+15% risk)',
     'Back-to-back game increases fatigue factor',
     'Opponent has 3 All-Stars: higher stakes intensity',
     'Recent 2-game winning streak: confidence boost (-5% risk)',
@@ -78,11 +79,12 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
                   {game.day}, {game.date}
                 </h2>
                 <p className="text-sm text-gray-400">
-                  vs {game.opponent} • {game.tipoff}
+                  {game.isHome ? 'vs' : '@'} {game.opponent} • {game.tipoff}
                 </p>
               </div>
               <button
                 onClick={onClose}
+                aria-label="Close"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
               >
                 <X className="w-5 h-5 text-white" />
@@ -91,6 +93,8 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
 
             {/* Content */}
             <div className="px-6 py-6 space-y-8 bg-slate-900">
+              <KindBadge kind="mock" />
+
               {/* Gauge */}
               <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-6 border border-white/10">
                 <RiskGauge probability={game.probability} />
@@ -99,7 +103,7 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
               {/* Contributing Factors */}
               <div>
                 <h3 className="text-lg font-bold text-white mb-4">
-                  Contributing Factors
+                  Contributing Factors (mock)
                 </h3>
                 <div className="space-y-3">
                   {factors.map((factor, index) => (
@@ -133,7 +137,7 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
               {/* Trend Chart */}
               <div>
                 <h3 className="text-lg font-bold text-white mb-4">
-                  Recent Trend (Last 10 Games)
+                  Recent Trend (mock)
                 </h3>
                 <div className="backdrop-blur-xl bg-white/5 rounded-2xl p-4 border border-white/10">
                   <ResponsiveContainer width="100%" height={220}>
@@ -212,7 +216,7 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
               {/* What Changed */}
               <div>
                 <h3 className="text-lg font-bold text-white mb-4">
-                  What Changed Since Last Game
+                  What Changed Since Last Game (mock)
                 </h3>
                 <div className="space-y-2">
                   {changes.map((change, index) => (

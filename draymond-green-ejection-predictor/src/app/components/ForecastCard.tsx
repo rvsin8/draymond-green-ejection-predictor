@@ -77,7 +77,7 @@ export function ForecastCard({ game, onClick }: ForecastCardProps) {
         <div
           className={`inline-block px-3 py-1.5 rounded-full text-xs font-semibold border ${getRiskStyles()}`}
         >
-          {game.riskLevel} Risk
+          {game.riskLevel} (mock)
         </div>
       </div>
     </button>

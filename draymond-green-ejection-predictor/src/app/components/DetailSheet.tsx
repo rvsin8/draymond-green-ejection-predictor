@@ -66,6 +66,9 @@ export function DetailSheet({ game, isOpen, onClose }: DetailSheetProps) {
 
           {/* Sheet */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mock game details"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}

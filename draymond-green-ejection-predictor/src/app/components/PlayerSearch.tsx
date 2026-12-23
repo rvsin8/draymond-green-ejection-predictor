@@ -24,7 +24,10 @@ export function PlayerSearch({ onSelect, label = 'Search players' }: PlayerSearc
   }, [text]);
 
   const results = useApi(open ? `search:${query}` : null, (s) => api.search(query, s));
-  const items = results.data ?? [];
+  // Results for earlier text must not be selectable: a quick Enter or tap would
+  // open the wrong player.
+  const fresh = text.trim() === query && !results.loading;
+  const items = (fresh && results.data) || [];
   const current = Math.min(active, items.length - 1);
 
   const choose = (player: PlayerSummary) => {
@@ -75,7 +78,8 @@ export function PlayerSearch({ onSelect, label = 'Search players' }: PlayerSearc
           className="absolute z-30 mt-2 w-full rounded-xl bg-slate-900 border border-white/15 shadow-2xl overflow-hidden"
         >
           {results.error && <li className="px-3 py-2 text-sm text-red-300">{results.error}</li>}
-          {results.data && !items.length && (
+          {!fresh && <li className="px-3 py-2 text-sm text-slate-400">Searching…</li>}
+          {fresh && results.data && !items.length && (
             <li className="px-3 py-2 text-sm text-slate-400">No player matches “{query}”.</li>
           )}
           {items.map((p, i) => (

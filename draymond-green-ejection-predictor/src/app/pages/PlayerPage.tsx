@@ -70,7 +70,8 @@ function Profile({ player }: { player: PlayerDetail }) {
         </div>
         <ul className="mt-4 space-y-1 text-xs text-slate-400">
           <li>
-            The estimated rate pulls small samples toward the league average: {oneIn(shrunk)} games.
+            The estimated rate describes the career record, pulled toward the league average for
+            small samples: {oneIn(shrunk)} games. It is not a model prediction.
           </li>
           {player.history_truncated && (
             <li>Play-by-play starts in 1996-97. Any earlier career is missing from these totals.</li>

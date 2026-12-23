@@ -6,7 +6,7 @@ export const meta: Meta = {
   live_forecasts: false,
   disclaimer: 'Retrospective statistical estimates, not live forecasts.',
   data: {
-    games: 10, player_games: 200, players: 2, ejections: 1, technicals: 5, flagrants: 1,
+    games: 10, scheduled_games: 11, player_games: 200, players: 2, ejections: 1, technicals: 5, flagrants: 1,
     unverified_labels: 0, ejection_rate: 0.005, first_date: '1996-11-01', last_date: '2026-06-13',
   },
   splits: { train: [1997, 2017], validation: [2018, 2020], test: [2021, 2025] },
@@ -78,6 +78,9 @@ export const backtest = {
   trees_vs_logit: {
     model: 'lightgbm', reference: 'logit',
     outcome: { log_loss: 'unclear', brier: 'unclear', pr_auc: 'unclear' },
+  },
+  totals: {
+    lightgbm: { expected: 86, observed: 100, ratio: 0.86, ratio_ci95: [0.75, 0.97], verdict: 'too low' },
   },
   reliability: { lightgbm: [{ n: 500, predicted: 0.003, observed: 0.004, lo: 0.001, hi: 0.01 }] },
   thresholds: [], by_season: [], spotlight: [],

@@ -112,5 +112,7 @@ export function useApi<T>(
     // `load` is recreated each render; `key` captures everything it depends on.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return key === null ? { data: null, error: null, loading: false } : state;
+  if (key === null) return { data: null, error: null, loading: false };
+  // On the render where `key` changes, the state still belongs to the old key.
+  return state.key === key ? state : { ...state, loading: true };
 }

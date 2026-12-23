@@ -51,6 +51,7 @@ export function BacktestPage() {
 
 function Headline({ report }: { report: BacktestReport }) {
   const served = report.test.models[report.served_model];
+  const totals = report.totals[report.served_model];
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -67,8 +68,12 @@ function Headline({ report }: { report: BacktestReport }) {
         <StatTile label="ROC-AUC" value={served.roc_auc.toFixed(2)} detail="0.5 is chance" />
         <StatTile
           label="Predicted vs actual events"
-          value={`${Math.round(served.mean_prediction * served.n).toLocaleString()} vs ${served.positives.toLocaleString()}`}
-          detail="closer is better calibrated"
+          value={`${Math.round(totals.expected).toLocaleString()} vs ${totals.observed.toLocaleString()}`}
+          detail={
+            totals.verdict === 'consistent'
+              ? 'totals agree within the 95% interval'
+              : `${percent(Math.abs(1 - totals.ratio))} ${totals.verdict}; the 95% interval rules out a match`
+          }
         />
       </div>
       <div className="rounded-2xl bg-white/5 border border-white/10 p-4 text-sm text-slate-200">
@@ -144,7 +149,7 @@ function Details({ report }: { report: BacktestReport }) {
       <div className="grid lg:grid-cols-2 gap-6">
         <Panel
           title="Calibration"
-          subtitle="Test rows in ten equal groups by predicted risk. On the diagonal, predictions match reality."
+          subtitle="Test rows in ten equal groups by predicted risk. On the diagonal, predictions match reality; above it, the model was too low."
         >
           <Reliability bins={report.reliability[report.served_model]} />
         </Panel>
@@ -171,7 +176,7 @@ function Details({ report }: { report: BacktestReport }) {
       </div>
       <Panel
         title="Season by season"
-        subtitle="Expected events are the sum of the model's probabilities. 2018-19 to 2020-21 were used to choose the model; later seasons were not."
+        subtitle="Expected events are the sum of the model's probabilities. Totals for a single season can be far off, because league-wide rates shift. 2018-19 to 2020-21 were used to choose the model; later seasons were not."
       >
         <DataTable
           caption="Predicted and actual events by season"
@@ -240,8 +245,8 @@ function DifferenceChart({ report }: { report: BacktestReport }) {
   const at = (x: number) => 50 + (50 * x) / extent;
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-[minmax(8rem,15rem)_1fr] gap-x-4 text-xs text-slate-400">
-        <span />
+      <div className="grid sm:grid-cols-[minmax(8rem,15rem)_1fr] gap-x-4 text-xs text-slate-400">
+        <span className="hidden sm:block" />
         <div className="flex justify-between">
           <span>← better than reference</span>
           <span>worse →</span>
@@ -250,7 +255,7 @@ function DifferenceChart({ report }: { report: BacktestReport }) {
       {rows.map((r) => (
         <div
           key={r.model}
-          className="grid grid-cols-[minmax(8rem,15rem)_1fr] gap-x-4 items-center"
+          className="grid sm:grid-cols-[minmax(8rem,15rem)_1fr] gap-x-4 items-center"
           title={`${name(r.model)}: ${r.diff.toFixed(5)} (95% ${r.ci.map((x) => x.toFixed(5)).join(' to ')})`}
         >
           <span className="text-sm text-slate-200">{name(r.model)}</span>
@@ -271,8 +276,8 @@ function DifferenceChart({ report }: { report: BacktestReport }) {
           </div>
         </div>
       ))}
-      <div className="grid grid-cols-[minmax(8rem,15rem)_1fr] gap-x-4 text-xs text-slate-400 tabular-nums">
-        <span />
+      <div className="grid sm:grid-cols-[minmax(8rem,15rem)_1fr] gap-x-4 text-xs text-slate-400 tabular-nums">
+        <span className="hidden sm:block" />
         <div className="relative h-4">
           <span className="absolute left-0">{(-extent).toPrecision(2)}</span>
           <span className="absolute left-1/2 -translate-x-1/2">0</span>

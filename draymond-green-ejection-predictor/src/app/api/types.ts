@@ -124,7 +124,9 @@ export interface Meta {
 }
 
 export interface DataTotals {
+  /** Games with play-by-play; `scheduled_games` also counts those without. */
   games: number;
+  scheduled_games: number;
   player_games: number;
   players: number;
   ejections: number;
@@ -175,6 +177,16 @@ export interface BacktestReport {
   test_frozen_split: { description: string; models: Record<string, PointMetrics> };
   verdict: Verdict;
   trees_vs_logit: Verdict;
+  totals: Record<
+    string,
+    {
+      expected: number;
+      observed: number;
+      ratio: number;
+      ratio_ci95: [number, number];
+      verdict: 'too low' | 'too high' | 'consistent';
+    }
+  >;
   reliability: Record<string, ReliabilityBin[]>;
   thresholds: {
     rule: string;

@@ -152,7 +152,10 @@ export function DataTable({
               {r.cells.map((c, i) => (
                 <td
                   key={i}
-                  className={`py-2 px-2 ${text.has(i) ? 'text-left' : 'text-right whitespace-nowrap'}`}
+                  className={`py-2 px-2 ${text.has(i) ? 'text-left' : 'text-right'} ${
+                    // Keep season labels on one line; long names may still wrap.
+                    !text.has(i) || (typeof c === 'string' && c.length < 20) ? 'whitespace-nowrap' : ''
+                  }`}
                 >
                   {c}
                 </td>

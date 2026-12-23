@@ -67,6 +67,7 @@ describe('provenance labelling', () => {
     expect(await screen.findByText('log loss: better')).toBeInTheDocument();
     expect(screen.getByText('PR-AUC: worse')).toBeInTheDocument();
     expect(screen.getAllByText('Brier score: no clear difference')).toHaveLength(2);
+    expect(screen.getByText(/14.*% too low/)).toBeInTheDocument();
   });
 
   it('labels scenarios as hypothetical', async () => {
@@ -95,6 +96,17 @@ describe('interaction', () => {
     expect(await screen.findByRole('option', { name: /Test Forward/ })).toBeInTheDocument();
     await userEvent.keyboard('{Enter}');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  it('never offers results for text that has since changed', async () => {
+    open('/player/203110');
+    const box = await screen.findByRole('combobox', { name: 'Search players' });
+    await userEvent.click(box);
+    await screen.findByRole('option', { name: /Test Forward/ });
+    await userEvent.type(box, 'n');
+    expect(screen.queryByRole('option', { name: /Test Forward/ })).toBeNull();
+    expect(screen.getByText('Searching…')).toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: /Test Forward/ })).toBeInTheDocument();
   });
 
   it('says so when no player matches', async () => {

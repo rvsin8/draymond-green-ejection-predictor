@@ -37,7 +37,6 @@ function Flag({ s }: { s: SeasonCoverage }) {
 function Quality({ q }: { q: DataQuality }) {
   const meta = useMeta();
   const t = q.totals;
-  const expected = q.seasons.reduce((n, s) => n + s.expected_games, 0);
   return (
     <div className="space-y-6">
       <Panel
@@ -47,8 +46,8 @@ function Quality({ q }: { q: DataQuality }) {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <StatTile
             label="Games covered"
-            value={percent(t.games / expected)}
-            detail={`${t.games.toLocaleString()} of ${expected.toLocaleString()}`}
+            value={t.games.toLocaleString()}
+            detail={`of ${t.scheduled_games.toLocaleString()} played; ${t.scheduled_games - t.games} have no play-by-play`}
           />
           <StatTile label="Player-games" value={t.player_games.toLocaleString()} detail={`${t.players.toLocaleString()} players`} />
           <StatTile label="Recorded player ejections" value={t.ejections.toLocaleString()} detail={`${percent(t.ejection_rate)} of player-games`} />

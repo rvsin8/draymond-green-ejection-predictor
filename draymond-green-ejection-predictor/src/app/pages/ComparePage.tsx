@@ -94,11 +94,11 @@ function Intervals({
       title="Estimated ejection rate per game"
       subtitle="Dot: estimate. Bar: 95% credible interval. Overlapping bars mean the data cannot cleanly separate the players."
     >
-      <div className="grid gap-y-4 grid-cols-[minmax(7rem,11rem)_1fr_3.5rem] gap-x-4 items-center">
+      <div className="space-y-4">
         {players.map((p, i) => {
           const { shrunk, ci95 } = p.ejection_rate;
           return (
-            <div key={p.player_id} className="contents">
+            <div key={p.player_id} className="grid grid-cols-[1fr_auto] sm:grid-cols-[11rem_1fr_3.5rem] gap-x-4 items-center">
               <div className="flex items-center gap-2 text-sm text-white min-w-0">
                 <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: SERIES[i] }} />
                 <span className="truncate">{p.name}</span>
@@ -113,7 +113,7 @@ function Intervals({
                 )}
               </div>
               <div
-                className="relative h-6"
+                className="relative h-6 order-last col-span-2 sm:order-none sm:col-span-1"
                 title={`${percent(ci95[0])} to ${percent(ci95[1])}`}
                 role="img"
                 aria-label={`${p.name}: ${percent(shrunk)}, interval ${percent(ci95[0])} to ${percent(ci95[1])}`}
@@ -132,15 +132,17 @@ function Intervals({
             </div>
           );
         })}
-        <div />
-        <div className="relative h-4 text-xs text-slate-400">
-          {ticks.map((t) => (
+        <div className="grid sm:grid-cols-[11rem_1fr_3.5rem] gap-x-4">
+          <div className="hidden sm:block" />
+          <div data-axis className="relative h-4 text-xs text-slate-400">
+            {ticks.map((t) => (
             <span key={t} className="absolute -translate-x-1/2" style={{ left: at(t) }}>
               {+(t * 100).toFixed(2)}%
             </span>
           ))}
+          </div>
+          <div className="hidden sm:block" />
         </div>
-        <div />
       </div>
     </Panel>
   );

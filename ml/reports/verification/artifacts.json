@@ -1,8 +1,8 @@
 {
  "checks": {
-  "p_ejection vs stored raw_lightgbm: rows, max relative gap": [
+  "p_ejection vs stored day_lightgbm: rows, max relative gap": [
    694068,
-   0.0004995517692933937
+   0.0004974864044913208
   ],
   "p_baseline vs stored raw_player_eb: rows, max relative gap": [
    694068,
@@ -18,7 +18,7 @@
   ],
   "timeline points vs stored predictions: rows, max relative gap": [
    972244,
-   0.004971417195993588
+   0.004974824403279676
   ],
   "outcome fields that differ from the processed data": 0,
   "second export, player_games identical": true,

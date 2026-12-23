@@ -6,7 +6,9 @@
 2. Scramble the outcomes of the cutoff date; that day's features must not move.
 3. Cut raw play-by-play at a checkpoint and rebuild the in-game rows.
 4. Recount player histories with plain loops for random rows.
-5. Refit single folds on rows dated before the season opener and compare with
+5. Flip every ejection label from a date on; the daily update up to and
+   including that date must not move.
+6. Refit single folds on rows dated before the season opener and compare with
    the stored backtest predictions. Nothing is written over them.
 """
 
@@ -26,6 +28,7 @@ from scipy.special import expit
 from sklearn.metrics import roc_auc_score
 
 from ejection_lab import config, dataset
+from ejection_lab.calibration import add_daily
 from ejection_lab.features import INGAME_FEATURES, PREGAME_FEATURES, build_pregame
 from ejection_lab.models import LightGBM, build_model
 from ejection_lab.tune import load_tuned
@@ -134,6 +137,26 @@ def ridge(x: np.ndarray, y: np.ndarray, penalty: float) -> tuple[np.ndarray, flo
     return fit.x[:-1], fit.x[-1]
 
 
+def check_daily() -> None:
+    for target in config.DAILY_UPDATE_HALF_LIFE:
+        preds = pl.read_parquet(ML / f"data/predictions/{target}.parquet")
+        label, before = pl.col(f"y_{target}"), add_daily(preds, target)["day_lightgbm"].to_numpy()
+        for cutoff in (date(2011, 1, 14), date(2023, 12, 13)):
+            changed = preds.with_columns(
+                pl.when(pl.col("date") >= cutoff)
+                .then(1 - label)
+                .otherwise(label)
+                .alias(f"y_{target}")
+            )
+            after = add_daily(changed, target)["day_lightgbm"].to_numpy()
+            seen = (preds["date"] <= cutoff).to_numpy()
+            worst = float(np.abs(before[seen] - after[seen]).max())
+            moved = float(np.abs(before[~seen] - after[~seen]).max())
+            record(f"{target} daily update, labels flipped from {cutoff}, max change up to then",
+                   worst, worst == 0)  # fmt: skip
+            record(f"control: same flip seen on later dates of {target}", moved, moved > 0.01)
+
+
 def check_folds() -> None:
     season = random.Random(3).choice(config.TEST_SEASONS)
     for target, table, names in (
@@ -188,12 +211,16 @@ def check_folds() -> None:
 if __name__ == "__main__":
     player_games = pl.read_parquet(ML / "data/processed/player_games.parquet")
     pregame = pl.read_parquet(ML / "data/processed/pregame.parquet")
-    parts = sys.argv[2].split(",") if len(sys.argv) > 2 else ["features", "snapshots", "folds"]
+    parts = (
+        sys.argv[2].split(",") if len(sys.argv) > 2 else ["features", "snapshots", "daily", "folds"]
+    )
     if "features" in parts:
         check_features(player_games, pregame)
         check_counts(player_games, pregame)
     if "snapshots" in parts:
         check_snapshots(Path(sys.argv[1]), pl.read_parquet(ML / "data/processed/snapshots.parquet"))
+    if "daily" in parts:
+        check_daily()
     if "folds" in parts:
         check_folds()
     if len(sys.argv) <= 2:

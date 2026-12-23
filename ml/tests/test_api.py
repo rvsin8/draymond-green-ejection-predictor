@@ -212,3 +212,13 @@ def test_tampered_or_stale_artifacts_are_refused(tmp_path, monkeypatch, victim):
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(ArtifactMismatch, match=victim):
         check_manifest()
+
+
+def test_only_ejection_models_use_the_daily_update_and_say_so():
+    for target, report in store().metrics.items():
+        updated = target in config.DAILY_UPDATE_HALF_LIFE
+        assert report["served_column"].startswith("day_") == updated
+        assert bool(report.get("daily_update")) == updated
+        assert not report["variant_columns"][report["reference_model"]].startswith("day_")
+        if updated:
+            assert report["daily_update"]["chosen_after_test_results_were_known"]

@@ -82,6 +82,10 @@ export const backtest = {
   totals: {
     lightgbm: { expected: 86, observed: 100, ratio: 0.86, ratio_ci95: [0.75, 0.97], verdict: 'too low' },
   },
+  daily_update: {
+    half_life_game_dates: 80,
+    without_update: { totals: { ratio: 0.71, ratio_ci95: [0.6, 0.8] } },
+  },
   reliability: { lightgbm: [{ n: 500, predicted: 0.003, observed: 0.004, lo: 0.001, hi: 0.01 }] },
   thresholds: [], by_season: [], spotlight: [],
 } as unknown as BacktestReport;

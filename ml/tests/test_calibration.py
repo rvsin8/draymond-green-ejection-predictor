@@ -9,6 +9,8 @@ import polars as pl
 import pytest
 from threadpoolctl import threadpool_limits
 
+from ejection_lab import calibration
+
 path = Path(__file__).resolve().parents[1] / "verification/select_calibration.py"
 spec = importlib.util.spec_from_file_location("select_calibration", path)
 cal = importlib.util.module_from_spec(spec)
@@ -71,3 +73,27 @@ def test_selection_corrects_a_known_bias_and_ignores_test_seasons(preds):
 
 def test_nothing_is_chosen_when_every_candidate_misses():
     assert cal.choose([{"method": "raw", "verdict": "too low", "log_loss": 0.1}]) is None
+
+
+def test_daily_update_is_added_only_for_ejection_targets(preds):
+    out = calibration.add_daily(preds, "ejection")
+    expected, _ = calibration.apply_daily(preds, "ejection", "lightgbm", 80)
+    np.testing.assert_array_equal(out["day_lightgbm"].to_numpy(), expected)
+    late = out.filter(pl.col("season") >= 2005)
+    assert late["raw_lightgbm"].sum() / late["y_ejection"].sum() < 0.6
+    assert 0.95 < late["day_lightgbm"].sum() / late["y_ejection"].sum() < 1.05
+    assert calibration.add_daily(preds, "technical").columns == preds.columns
+
+
+def test_daily_update_ignores_unverified_labels(preds):
+    hidden = preds.with_columns(
+        label_status=pl.when(pl.col("game_id") % 7 == 0)
+        .then(pl.lit("unverified"))
+        .otherwise("label_status")
+    )
+    flipped = hidden.with_columns(
+        y_ejection=pl.when(pl.col("label_status") == "unverified").then(1).otherwise("y_ejection")
+    )
+    a, b = (calibration.apply_daily(d, "ejection", "lightgbm", 80) for d in (hidden, flipped))
+    np.testing.assert_array_equal(a[0], b[0])
+    assert a[1] == b[1]

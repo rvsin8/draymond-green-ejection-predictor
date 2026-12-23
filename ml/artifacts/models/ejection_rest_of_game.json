@@ -50,13 +50,17 @@
  ],
  "platt": [
   1.0,
-  0.0
+  -0.01129931278471482
  ],
  "trained_on": [
   "1997-98",
   "2025-26"
  ],
  "evaluation": "rolling-origin backtest of the same recipe; this refit is unscored",
+ "daily_update": {
+  "half_life_game_dates": 80,
+  "through": "2026-06-13"
+ },
  "family": "lightgbm",
  "offset": 2.3025850929940455
 }

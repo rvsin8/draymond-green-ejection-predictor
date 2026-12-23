@@ -68,6 +68,7 @@ describe('provenance labelling', () => {
     expect(screen.getByText('PR-AUC: worse')).toBeInTheDocument();
     expect(screen.getAllByText('Brier score: no clear difference')).toHaveLength(2);
     expect(screen.getByText(/14.*% too low/)).toBeInTheDocument();
+    expect(screen.getByText(/0\.71 times/)).toHaveTextContent(/repeat test, not fresh proof/);
   });
 
   it('labels scenarios as hypothetical', async () => {

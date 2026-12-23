@@ -55,6 +55,12 @@ TEST_SEASONS = (2021, 2022, 2023, 2024, 2025)  # reported, never tuned on
 BACKTEST_FIRST_SEASON = 2000  # first rolling-origin fold
 CALIBRATION_WINDOW = 3  # prior out-of-sample folds used to fit calibrators
 
+# Targets whose level is re-centred after every game date, with the number of game
+# dates over which a past date loses half its weight. Chosen by the project owner
+# after the first test results were known: verification/CALIBRATION_PROTOCOL.md.
+DAILY_UPDATE_HALF_LIFE = {"ejection": 80, "ejection_rest_of_game": 80}
+DAILY_UPDATE_MODELS = ("logit", "lightgbm")  # baselines stay plain historical rates
+
 # --- Targets --------------------------------------------------------------
 PREGAME_TARGETS = ("ejection", "technical", "flagrant")
 INGAME_TARGET = "ejection_rest_of_game"

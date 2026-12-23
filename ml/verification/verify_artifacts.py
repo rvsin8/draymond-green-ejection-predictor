@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+from verify_metrics import stored  # its own rebuild of the daily update
 
 from ejection_lab import config, export
 
@@ -47,7 +48,7 @@ def main() -> None:
         for t in export.ALL_TARGETS
     }
     for t in config.PREGAME_TARGETS:
-        preds = pl.read_parquet(ML / f"data/predictions/{t}.parquet")
+        preds = stored(t)
         columns = {f"p_{t}": report[t]["served_column"]}
         if t == "ejection":
             columns["p_baseline"] = report[t]["variant_columns"]["player_eb"]
@@ -60,9 +61,7 @@ def main() -> None:
     t = config.INGAME_TARGET
     source = report[t]["served_column"]
     lines = table("timelines").explode("minute", "p").with_columns(pl.col("minute").cast(pl.Int64))
-    preds = pl.read_parquet(ML / f"data/predictions/{t}.parquet").select(
-        *KEY, pl.col("minute").cast(pl.Int64), source
-    )
+    preds = stored(t).select(*KEY, pl.col("minute").cast(pl.Int64), source)
     both = lines.join(preds, on=[*KEY, "minute"])
     worst = gap(both, "p", source)
     record("timeline points vs stored predictions: rows, max relative gap",

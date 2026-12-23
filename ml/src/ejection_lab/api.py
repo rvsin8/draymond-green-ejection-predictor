@@ -1,7 +1,8 @@
 """Read-only prediction API. Interactive docs are served at /docs.
 
 Every probability carries a `kind`:
-    backtest   out-of-sample: the model was trained only on earlier seasons
+    backtest   out-of-sample: the model was trained only on earlier seasons;
+               ejection levels are also updated from earlier game dates
     scenario   a hypothetical the caller described; not a scheduled game
 
 There is no "live" kind. No live schedule, roster, injury or referee feed is

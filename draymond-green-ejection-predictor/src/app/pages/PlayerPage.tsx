@@ -132,7 +132,7 @@ function SeasonSection({ player }: { player: PlayerDetail }) {
     <>
       <Panel
         title="Pregame ejection risk by game"
-        subtitle="Each season is predicted by a model trained only on earlier seasons. Select a game to see it unfold."
+        subtitle="The model is trained only on earlier seasons, and its overall level is updated after each game date. Select a game to see it unfold."
         action={
           <div className="flex flex-wrap items-center gap-3">
             <KindBadge kind="backtest" />

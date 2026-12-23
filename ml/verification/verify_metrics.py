@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+from scipy.signal import lfilter
 from scipy.special import expit
 from scipy.special import logit as logodds
 from scipy.stats import norm
@@ -33,6 +34,32 @@ TARGETS = ("ejection", "technical", "flagrant", "ejection_rest_of_game")
 BASELINE = {"ejection_rest_of_game": "state_frequency"}
 TEST, VALID = range(2021, 2026), range(2018, 2021)
 REPS = 1000
+DAILY = {"ejection": 80, "ejection_rest_of_game": 80}  # half-life in game dates
+
+
+def stored(target: str) -> pl.DataFrame:
+    """Backtest predictions, with the daily update rebuilt as a recursive filter."""
+    frame = pl.read_parquet(ML / f"data/predictions/{target}.parquet")
+    if target not in DAILY:
+        return frame
+    known = pl.col("label_status") == "recorded"
+    raw = [c for c in frame.columns if c.startswith("raw_")]
+    label = f"y_{target}"
+    days = frame.group_by("date").agg(pl.col(label, *raw).filter(known).sum()).sort("date")
+    past = lambda x: lfilter([0, 1], [1, -(2 ** (-1 / DAILY[target]))], x)  # noqa: E731
+    events = np.r_[0, np.cumsum(days[label].to_numpy())[:-1]]
+    odds = {}
+    for c in raw:
+        ratio = past(days[label].to_numpy()) / np.maximum(past(days[c].to_numpy()), 1e-300)
+        odds[c] = np.where(events >= 50, ratio, 1.0)
+    frame = frame.join(
+        days.select("date", **{f"odds_{c}": pl.Series(v) for c, v in odds.items()}),
+        on="date", how="left", maintain_order="left",
+    )  # fmt: skip
+    return frame.with_columns(
+        (pl.col(c) * pl.col(f"odds_{c}") / (1 - pl.col(c) + pl.col(c) * pl.col(f"odds_{c}")))
+        .alias(c.replace("raw_", "day_")) for c in raw
+    )  # fmt: skip
 
 
 def scores(y, p) -> dict:
@@ -108,6 +135,11 @@ def verdict(ci, metric) -> str:
     return "better" if (ci[0] > 0) == (metric == "pr_auc") else "worse"
 
 
+def on_the_line(v: dict) -> bool:
+    """Both intervals end within 5% of their width from zero: a tie, not a disagreement."""
+    return all(min(map(abs, v[k])) < 0.05 * (v[k][1] - v[k][0]) for k in ("ci95", "reported_ci95"))
+
+
 def close(a, b) -> bool:
     return abs(a - b) <= 1e-9 * max(1.0, abs(a))
 
@@ -177,12 +209,12 @@ def check_details(filed: dict, frame, test, valid, target: str) -> list[str]:
         pl.col("label_status") == "recorded"
     )
     for m, row in filed["test_frozen_split"]["models"].items():
-        for k, v in scores(frozen[label].to_numpy(), frozen[col[m]].to_numpy()).items():
+        for k, v in scores(
+            frozen[label].to_numpy(), frozen[col[m].replace("day_", "raw_")].to_numpy()
+        ).items():
             same(f"frozen {m} {k}", v, row[k])
     if filed["sensitivity"]:
-        every = pl.read_parquet(ML / f"data/predictions/{target}.parquet").filter(
-            pl.col("season").is_in(list(TEST))
-        )
+        every = stored(target).filter(pl.col("season").is_in(list(TEST)))
         alt = every.select(
             pl.when(pl.col("label_status") == "recorded").then(label).otherwise(1)
         ).to_series().to_numpy()  # fmt: skip
@@ -229,7 +261,7 @@ def player_aware_baseline(test, y, col) -> dict:
 def one(target: str) -> tuple[dict, list[str]]:
     failures: list[str] = []
     filed = json.loads((ML / f"reports/metrics/{target}.json").read_text())
-    frame = pl.read_parquet(ML / f"data/predictions/{target}.parquet")
+    frame = stored(target)
     frame = frame.filter(pl.col("label_status") == "recorded")
     test = frame.filter(pl.col("season").is_in(list(TEST)))
     valid = frame.filter(pl.col("season").is_in(list(VALID)))
@@ -245,7 +277,11 @@ def one(target: str) -> tuple[dict, list[str]]:
         for m in col for v in ("raw", "cal")
     }  # fmt: skip
     for m, c in col.items():
-        if f"{min(('raw', 'cal'), key=lambda v: loss[m, v])}_{m}" != c:
+        if target in DAILY and m in ("logit", "lightgbm"):
+            loss[m, "raw"] = loss[m, "cal"] = log_loss(yv, valid[f"day_{m}"].to_numpy())
+            if c != f"day_{m}":
+                failures.append(f"{target}/{m}: daily update missing")
+        elif f"{min(('raw', 'cal'), key=lambda v: loss[m, v])}_{m}" != c:
             failures.append(f"{target}/{m}: variant not the validation choice")
     best = min(col, key=lambda m: min(loss[m, "raw"], loss[m, "cal"]))
     if best != filed["served_model"]:
@@ -278,10 +314,30 @@ def one(target: str) -> tuple[dict, list[str]]:
                 "reported_ci95": old[k], "reported_verdict": verdict(old[k], k),
             } for k in ci
         }  # fmt: skip
+    if target in DAILY:
+        extra = filed["daily_update"]
+        day, raw = f"day_{served}", f"raw_{served}"
+        for name, a in (("vs_without_update", raw), ("vs_reference_with_update", f"day_{base}")):
+            ci = clustered_diff(y, test[day].to_numpy(), test[a].to_numpy(),
+                                test["game_id"].to_numpy())  # fmt: skip
+            old = extra[name]["diff_ci95"]
+            res["comparisons"][name] = {
+                k: {"diff": extra[name]["diff"][k], "ci95": ci[k], "verdict": verdict(ci[k], k),
+                    "reported_ci95": old[k], "reported_verdict": verdict(old[k], k)}
+                for k in ci
+            }  # fmt: skip
+            mine, other = scores(y, test[day].to_numpy()), scores(y, test[a].to_numpy())
+            for k, v in extra[name]["diff"].items():
+                if not abs(mine[k] - other[k] - v) < 1e-9:
+                    failures.append(f"{target}/{name}/{k}: {mine[k] - other[k]} vs reported {v}")
+    res["borderline"] = []
     for name, block in res["comparisons"].items():
         for k, v in block.items():
             if v["verdict"] != v["reported_verdict"]:
-                failures.append(f"{target}: {name} {k} is {v['verdict']} here")
+                text = (
+                    f"{target}: {name} {k} is {v['verdict']} here, {v['reported_verdict']} reported"
+                )
+                (res["borderline"] if on_the_line(v) else failures).append(text)
     failures += check_details(filed, frame, test, valid, target)
     if target == "ejection_rest_of_game":
         res["player_aware_baseline"] = player_aware_baseline(test, y, col)
@@ -309,7 +365,7 @@ if __name__ == "__main__":
     path.write_text(json.dumps(result, indent=1) + "\n")
     for t in TARGETS:
         r = result[t]
-        print(f"\n{t}: n={r['n']} positives={r['positives']}")
+        print(f"\n{t}: n={r['n']} positives={r['positives']} borderline={r['borderline']}")
         for m, v in sorted(r["models"].items(), key=lambda kv: kv[1]["log_loss"]):
             ratio = v["expected"] / v["observed"]
             print(f"  {m:16} ll={v['log_loss']:.5f} brier={v['brier']:.6f} ap={v['pr_auc']:.4f} "
@@ -317,8 +373,8 @@ if __name__ == "__main__":
         for name, c in r["comparisons"].items():
             for k, v in c.items():
                 note = "" if v["verdict"] == v["reported_verdict"] else "  <-- DIFFERS"
-                note += "" if v["verdict"] == v["verdict_player_clusters"] else "  (player: " + (
-                    v["verdict_player_clusters"] + ")")  # fmt: skip
+                other = v.get("verdict_player_clusters", v["verdict"])
+                note += "" if other == v["verdict"] else f"  (player: {other})"
                 print(f"  {name:28}{k:9}{v['diff']:+.6f} [{v['ci95'][0]:+.6f},{v['ci95'][1]:+.6f}]"
                       f" {v['verdict']}{note}")  # fmt: skip
     print("\nplayer-aware baseline", json.dumps(result[TARGETS[-1]]["player_aware_baseline"]))

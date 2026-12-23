@@ -177,6 +177,13 @@ export interface BacktestReport {
   test_frozen_split: { description: string; models: Record<string, PointMetrics> };
   verdict: Verdict;
   trees_vs_logit: Verdict;
+  /** Ejection targets only: the level is re-centred after every game date. */
+  daily_update?: {
+    half_life_game_dates: number;
+    without_update: PointMetrics & { totals: { ratio: number; ratio_ci95: [number, number] } };
+    vs_without_update: Verdict;
+    vs_reference_with_update: Verdict;
+  } | null;
   totals: Record<
     string,
     {

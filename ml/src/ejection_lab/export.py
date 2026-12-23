@@ -13,6 +13,7 @@ import numpy as np
 import polars as pl
 
 from . import __version__, config
+from .calibration import apply_daily
 from .features import (
     INGAME_FEATURES,
     PREGAME_FEATURES,
@@ -94,8 +95,12 @@ def export_scenario_model(rows: pl.DataFrame, preds: pl.DataFrame, report: dict)
     target, family = report["target"], scenario_family(report)
     seasons = range(config.TRAIN_SEASONS[0], config.LAST_SEASON + 1)
     model = build_model(family, target, load_tuned(target)).fit(eligible(rows, seasons))
-    platt = Platt()
-    if report["variant_columns"][family].startswith("cal_"):
+    platt, update = Platt(), None
+    if target in config.DAILY_UPDATE_HALF_LIFE:
+        update = {"half_life_game_dates": config.DAILY_UPDATE_HALF_LIFE[target],
+                  "through": str(preds["date"].max())}  # fmt: skip
+        platt.intercept = apply_daily(preds, target, family, update["half_life_game_dates"])[1]
+    elif report["variant_columns"][family].startswith("cal_"):
         recent = preds.filter(
             (pl.col("season") > config.LAST_SEASON - config.CALIBRATION_WINDOW)
             & (pl.col("label_status") == "recorded")
@@ -104,6 +109,7 @@ def export_scenario_model(rows: pl.DataFrame, preds: pl.DataFrame, report: dict)
     export_model(model, target, platt, {
         "trained_on": [config.season_label(seasons[0]), config.season_label(config.LAST_SEASON)],
         "evaluation": "rolling-origin backtest of the same recipe; this refit is unscored",
+        **({"daily_update": update} if update else {}),
     })  # fmt: skip
 
 

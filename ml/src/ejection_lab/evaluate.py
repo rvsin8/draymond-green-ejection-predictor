@@ -3,7 +3,10 @@
 Order of operations matters and is enforced here:
   1. calibration variant and served model are chosen on VALID_SEASONS;
   2. alert thresholds are chosen on VALID_SEASONS;
-  3. TEST_SEASONS are scored once with those choices.
+  3. TEST_SEASONS are scored with those choices.
+
+The daily level update of the ejection models is the exception: it was adopted
+after test results were known, and the report says so.
 """
 
 from __future__ import annotations
@@ -38,6 +41,29 @@ def choose_variants(valid: pl.DataFrame, target: str) -> tuple[dict[str, str], l
              "variant": best}
         )  # fmt: skip
     return chosen, table
+
+
+def daily_update(test, target, served, reference, reps) -> dict:
+    """What the update did on test: against no update, and against an updated baseline."""
+    y, games = test[f"y_{target}"].to_numpy(), test["game_id"].to_numpy()
+    after, before = f"day_{served}", f"raw_{served}"
+    out = {
+        "half_life_game_dates": config.DAILY_UPDATE_HALF_LIFE[target],
+        "models": list(config.DAILY_UPDATE_MODELS),
+        "chosen_after_test_results_were_known": True,
+        "without_update": metrics.point_metrics(y, test[before].to_numpy())
+        | {"totals": metrics.expected_vs_observed(y, test[before].to_numpy(), games)},
+    }
+    for name, other in (("vs_without_update", before),
+                        ("vs_reference_with_update", f"day_{reference}")):  # fmt: skip
+        result = summarise(test, target, {after: after, other: other}, other, reps)
+        out[name] = verdict(result, after, other) | {
+            "diff": result[after]["diff_vs_reference"],
+            "diff_ci95": {
+                k: v["diff_vs_reference_ci95"] for k, v in result[after]["intervals"].items()
+            },
+        }
+    return out
 
 
 def summarise(preds, target, cols, reference, reps) -> dict:
@@ -165,12 +191,18 @@ def evaluate(
     valid = scored.filter(pl.col("season").is_in(config.VALID_SEASONS))
     test = scored.filter(pl.col("season").is_in(config.TEST_SEASONS))
     cols, calibration = choose_variants(valid, target)
+    frozen_cols = cols
+    if target in config.DAILY_UPDATE_HALF_LIFE:
+        cols = cols | {m: f"day_{m}" for m in config.DAILY_UPDATE_MODELS}
+        # A split that is never refitted is not updated daily either.
+        frozen_cols = cols | {m: f"raw_{m}" for m in config.DAILY_UPDATE_MODELS}
 
     y, p, _ = _xy(valid, target, cols)
     validation = {m: metrics.point_metrics(y, p[m]) for m in p}
     served = min(validation, key=lambda m: validation[m]["log_loss"])
 
-    reps = 200 if target == config.INGAME_TARGET else 500
+    # With 500 replicates, borderline PR-AUC intervals changed sides between seeds.
+    reps = 1000 if target == config.INGAME_TARGET else 4000
     test_result = summarise(test, target, cols, reference, reps)
     yt, pt, gt = _xy(test, target, cols)
 
@@ -204,11 +236,14 @@ def evaluate(
                 m: metrics.point_metrics(
                     frozen.filter(ok)[f"y_{target}"].to_numpy(), frozen.filter(ok)[c].to_numpy()
                 )
-                for m, c in cols.items()
+                for m, c in frozen_cols.items()
             },
         },
         "verdict": verdict(test_result, served, reference),
         "trees_vs_logit": trees_vs_logit(test, target, cols, reps),
+        "daily_update": daily_update(test, target, served, reference, reps)
+        if target in config.DAILY_UPDATE_HALF_LIFE
+        else None,
         "totals": {m: metrics.expected_vs_observed(yt, pt[m], gt) for m in pt},
         "reliability": {m: metrics.reliability(yt, pt[m]) for m in pt},
         "thresholds": thresholds(valid, test, target, cols[served]),

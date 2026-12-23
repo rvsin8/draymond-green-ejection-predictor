@@ -87,13 +87,19 @@ def backtest(args) -> None:
         bt.frozen(path, target).write_parquet(PREDICTIONS / f"{target}_frozen.parquet")
 
 
+def _predictions(target: str) -> pl.DataFrame:
+    from .calibration import add_daily
+
+    return add_daily(pl.read_parquet(PREDICTIONS / f"{target}.parquet"), target)
+
+
 def evaluate(args) -> None:
     from .evaluate import evaluate as run
 
     history = _parquet("pregame").select("game_id", "person_id", "games_prior")
     for target in args.target:
         report = run(
-            pl.read_parquet(PREDICTIONS / f"{target}.parquet"),
+            _predictions(target),
             target,
             pl.read_parquet(PREDICTIONS / f"{target}_frozen.parquet"),
             None if target == config.INGAME_TARGET else history,
@@ -111,7 +117,7 @@ def export(args) -> None:
         t: json.loads((config.REPORT_DIR / "metrics" / f"{t}.json").read_text())
         for t in ALL_TARGETS
     }
-    preds = {t: pl.read_parquet(PREDICTIONS / f"{t}.parquet") for t in ALL_TARGETS}
+    preds = {t: _predictions(t) for t in ALL_TARGETS}
     ex.export(
         {n: _parquet(n) for n in ("player_games", "players", "discipline_events")}, preds, reports
     )

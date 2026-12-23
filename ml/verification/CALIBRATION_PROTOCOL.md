@@ -89,3 +89,28 @@ The historical-rate baselines, the technical and flagrant models, and all traine
    update itself could otherwise be mistaken for skill of the model.
 
 It is scored once. The half-life will not be adjusted afterwards.
+
+## Result of the amendment
+
+Scored once on 2021-22 to 2025-26, for the served LightGBM models.
+
+| | Pregame, before | Pregame, updated | In-game, before | In-game, updated |
+|---|---|---|---|---|
+| Predicted/observed [95% interval] | 0.86 [0.75, 0.97] | **1.01 [0.89, 1.14]** | 0.88 [0.77, 0.999] | **1.02 [0.89, 1.15]** |
+| Log loss | 0.017728 | 0.017729 | 0.014397 | 0.014405 |
+| Brier | 0.0027486 | 0.0027491 | 0.0021731 | 0.0021737 |
+| PR-AUC | 0.00953 | 0.00949 | 0.00883 | 0.00867 |
+
+- The gate passes for both targets.
+- Every other score is slightly worse, and none of those changes is clear of zero.
+- In-game, the model stays better than the baseline on all three scores, with or without the same
+  update applied to the baseline.
+- Pregame, it stays better on log loss and Brier either way, but its PR-AUC lead is no longer clear.
+  Against the baseline as it is, the interval ends within 0.0001 of zero, so this is a tie. Before the
+  update the lead was clear.
+- This was found by raising the resamples from 500 to 4,000 (in-game from 200 to 1,000) after an
+  independent check disagreed on a borderline interval. No score changed, only interval ends.
+- Single seasons range from 0.91 to 1.17 (pregame) and 0.92 to 1.09 (in-game).
+
+Because the update was adopted with the shortfall known, this does not prove that it will hold.
+2026-27 is the first season that can test it.

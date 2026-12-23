@@ -130,8 +130,11 @@ identity, which shrunken history features already encode. CatBoost was not run.
    predict the whole season. Platt calibration uses the three preceding out-of-sample folds.
 4. The served model, calibrated or raw variant and alert thresholds are chosen on the validation
    seasons.
-5. 2021-22 to 2025-26 is the test period. A frozen-split check scores one fit that stops at 2017-18.
-6. Intervals come from a bootstrap that resamples whole games. Differences between models are paired.
+5. The ejection models (`logit` and `lightgbm`) then get a daily level update: one common log-odds shift
+   per game date, from outcomes on earlier dates, with a half-life of 80 game dates. It was adopted
+   after test results were known; see [the protocol](verification/CALIBRATION_PROTOCOL.md).
+6. 2021-22 to 2025-26 is the test period. A frozen-split check scores one fit that stops at 2017-18.
+7. Intervals come from a bootstrap that resamples whole games. Differences between models are paired.
 
 Class imbalance: tuning compares no rebalancing, class weights and downsampled negatives. Rebalancing
 touches training rows only and is reversed in the predicted odds. Every score is computed on complete,
@@ -155,7 +158,7 @@ git clone --filter=blob:none --no-checkout https://github.com/shufinskiy/nba_dat
 git -C ../../nba_data checkout 46488f0f8e1cab58fc1256511ea808166a443a15 -- datasets
 ```
 
-Rebuild from them, about 30 minutes on 4 cores and 16 GB:
+Rebuild from them, about 35 minutes on 4 cores and 16 GB:
 
 ```bash
 uv run ejection-lab --source-dir ../../nba_data all
@@ -193,11 +196,12 @@ uv run python verification/select_calibration.py
 | Future deleted, or same-day results scrambled | no feature changes; a planted leak is detected |
 | Single folds refitted on earlier rows only | same predictions (LightGBM to 1e-17, logistic to 0.004%) |
 | Log loss, Brier, PR-AUC, ROC-AUC, thresholds, totals | recomputed independently, all match |
-| Paired intervals | every verdict holds with a second method that resamples games |
-| Resampling players instead of games | two verdicts change, both logistic regression against the baseline on Brier: unclear becomes better |
+| Paired intervals | verdicts hold with a second method that resamples games, except one tie: LightGBM against the pregame ejection baseline on PR-AUC, reported as unclear |
+| Resampling players instead of games | one verdict changes: LightGBM against logistic regression on in-game Brier, from better to unclear |
 | Served tables | equal the stored predictions to the rounding used (4 digits, timelines 3) |
 | Second export | identical models and tables |
-| Recalibrating the ejection models | no adjustment chosen by the [rule fixed in advance](verification/CALIBRATION_PROTOCOL.md); the shortfall remains |
+| Recalibrating the ejection models | the [rule fixed in advance](verification/CALIBRATION_PROTOCOL.md) chose no adjustment; the daily update was adopted by decision |
+| Daily update | flipping every label from a date on changes later dates only; rebuilt separately, it matches the served tables |
 
 The browser check opens every page at desktop and phone size against a running API that serves the
 built frontend. It fails on errors, missing labels, sideways scrolling, or a percentage the API did
@@ -226,5 +230,5 @@ Base path `/api/v1`. `/docs` has the schemas; `/openapi.json` the machine-readab
 | `POST /scenario/in-game` | what-if probability of ejection in the rest of a game |
 
 Every historical probability served is out-of-sample: the model that made it was fitted on earlier
-seasons. Scenario models are refitted on all seasons, so that exact fit has no score of its own. There
+seasons, and ejection levels use results from earlier dates only. Scenario models are refitted on all seasons, so that exact fit has no score of its own. There
 is no live feed.

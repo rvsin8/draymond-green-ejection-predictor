@@ -20,19 +20,14 @@ import polars as pl
 from threadpoolctl import threadpool_limits
 
 from ejection_lab import config, metrics
+from ejection_lab.calibration import MIN_EVENTS, apply_daily, shift
 from ejection_lab.models import Platt, logit, sigmoid
 
 SELECTION_SEASONS = tuple(range(2003, config.TEST_SEASONS[0]))
-MIN_EVENTS = 50
 CANDIDATES = (
     "raw", "platt_3", "platt_5", "platt_10", "shift_1", "shift_2", "shift_3", "shift_5",
     "daily_80", "daily_160", "daily_320", "daily_640",
 )  # fmt: skip
-
-
-def _shift(observed: float, expected: float) -> float:
-    """Log-odds shift that matches totals; for rare events odds and rates agree."""
-    return float(np.log(observed / expected))
 
 
 def seasonal(season, y, raw, usable, method: str) -> dict[int, tuple[float, float]]:
@@ -48,22 +43,8 @@ def seasonal(season, y, raw, usable, method: str) -> dict[int, tuple[float, floa
             fit = Platt().fit(y[past], raw[past])
             out[int(s)] = (fit.slope, fit.intercept)
         else:
-            out[int(s)] = (1.0, _shift(y[past].sum(), raw[past].sum()))
+            out[int(s)] = (1.0, shift(y[past].sum(), raw[past].sum()))
     return out
-
-
-def daily(date, y, raw, usable, half_life: float) -> tuple[np.ndarray, np.ndarray, float]:
-    """(dates, shift in force on each, shift after the last): earlier dates only."""
-    days, at = np.unique(date, return_inverse=True)
-    observed = np.bincount(at, weights=y * usable, minlength=len(days))
-    expected = np.bincount(at, weights=raw * usable, minlength=len(days))
-    keep = 0.5 ** (1 / half_life)
-    shifts = np.zeros(len(days) + 1)
-    events = o = e = 0.0
-    for i in range(len(days)):  # shifts[i] is set before day i is counted
-        o, e, events = keep * o + observed[i], keep * e + expected[i], events + observed[i]
-        shifts[i + 1] = _shift(o, e) if events >= MIN_EVENTS else 0.0
-    return days, shifts[:-1], float(shifts[-1])
 
 
 def apply(preds: pl.DataFrame, target: str, model: str, method: str):
@@ -74,9 +55,8 @@ def apply(preds: pl.DataFrame, target: str, model: str, method: str):
     y = preds[f"y_{target}"].to_numpy().astype(np.float64)
     usable = (preds["label_status"] == "recorded").to_numpy()
     if method.startswith("daily_"):
-        date = preds["date"].to_numpy()
-        days, shifts, after = daily(date, y, raw, usable, float(method.split("_")[1]))
-        return sigmoid(logit(raw) + shifts[np.searchsorted(days, date)]), (1.0, after)
+        p, after = apply_daily(preds, target, model, float(method.split("_")[1]))
+        return p, (1.0, after)
     season = preds["season"].to_numpy()
     fits = seasonal(season, y, raw, usable, method)
     slope, intercept = np.array([fits[int(s)] for s in np.unique(season)]).T

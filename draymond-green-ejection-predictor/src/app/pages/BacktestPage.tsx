@@ -22,7 +22,7 @@ export function BacktestPage() {
     <div className="space-y-6">
       <Panel
         title="Historical backtest"
-        subtitle="Models are scored on 2021-22 to 2025-26, seasons that played no part in choosing them. Each season is predicted by models trained only on earlier ones."
+        subtitle="Scored on 2021-22 to 2025-26. Each season is predicted by models trained only on earlier ones and chosen on 2018-19 to 2020-21."
         action={
           <div className="flex flex-wrap items-center gap-3">
             <KindBadge kind="backtest" />
@@ -89,6 +89,14 @@ function Headline({ report }: { report: BacktestReport }) {
           “Better” and “worse” mean the 95% interval of the difference, resampling whole games, excludes zero.
         </p>
       </div>
+      {report.daily_update && (
+        <p className="text-sm text-slate-400">
+          The overall ejection level is updated after every game date, using earlier results only.
+          Without that, the total was {report.daily_update.without_update.totals.ratio.toFixed(2)} times
+          what happened. The update was added after these test results had been seen, so treat the
+          match as a repeat test, not fresh proof.
+        </p>
+      )}
     </div>
   );
 }
@@ -176,7 +184,7 @@ function Details({ report }: { report: BacktestReport }) {
       </div>
       <Panel
         title="Season by season"
-        subtitle="Expected events are the sum of the model's probabilities. Totals for a single season can be far off, because league-wide rates shift. 2018-19 to 2020-21 were used to choose the model; later seasons were not."
+        subtitle="Expected events are the sum of the model's probabilities. Totals for a single season can be far off, because league-wide rates shift. 2018-19 to 2020-21 were used to choose the model."
       >
         <DataTable
           caption="Predicted and actual events by season"

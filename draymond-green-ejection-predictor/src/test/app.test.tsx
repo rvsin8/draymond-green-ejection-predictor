@@ -6,7 +6,7 @@ import App from '../app/App';
 import { mockGames } from '../app/demo/mockGames';
 import { niceScale } from '../app/lib/chart';
 import { percent, seasonLabel } from '../app/lib/format';
-import { game, meta, player, scenario, timeline } from './fixtures';
+import { backtest, game, meta, player, scenario, timeline } from './fixtures';
 
 type Handler = (url: URL, init?: RequestInit) => unknown;
 const ROUTES: [RegExp, Handler][] = [
@@ -16,6 +16,8 @@ const ROUTES: [RegExp, Handler][] = [
   [/\/players\/\d+$/, () => player],
   [/\/players$/, (url) => (url.searchParams.get('q') === 'nobody' ? [] : [player])],
   [/\/scenario\//, () => scenario],
+  [/\/backtest\/\w+\/top$/, () => []],
+  [/\/backtest\/\w+$/, () => backtest],
 ];
 
 const calls: { path: string; body: unknown }[] = [];
@@ -58,6 +60,13 @@ describe('provenance labelling', () => {
     await userEvent.click(screen.getByRole('button', { name: /Boston Celtics/ }));
     expect(await screen.findByRole('button', { name: 'Close' })).toBeInTheDocument();
     expect(screen.getAllByText(/MOCK DATA/)).toHaveLength(2);
+  });
+
+  it('says plainly when the model is worse or no better than the reference', async () => {
+    open('/backtest');
+    expect(await screen.findByText('log loss: better')).toBeInTheDocument();
+    expect(screen.getByText('PR-AUC: worse')).toBeInTheDocument();
+    expect(screen.getAllByText('Brier score: no clear difference')).toHaveLength(2);
   });
 
   it('labels scenarios as hypothetical', async () => {

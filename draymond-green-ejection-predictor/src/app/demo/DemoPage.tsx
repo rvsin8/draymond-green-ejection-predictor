@@ -25,7 +25,7 @@ export function DemoPage() {
         <KindBadge kind="mock" />
         <p className="text-sm text-slate-200 mt-2">
           This is the original design prototype for Draymond Green. Every percentage, trend and
-          factor below was made up. Real pregame ejection probabilities are usually below 5%, even
+          factor below was made up. Real pregame ejection probabilities are almost always below 5%, even
           for the most-ejected players.
         </p>
       </div>

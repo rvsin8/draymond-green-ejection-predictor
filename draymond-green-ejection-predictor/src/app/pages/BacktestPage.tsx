@@ -346,7 +346,7 @@ function TopGames() {
   return (
     <Panel
       title="Highest-risk player-games"
-      subtitle="The ten highest pregame ejection risks of a season and what happened. Most end without an ejection, which is what a calibrated 2% to 5% should look like."
+      subtitle="The ten highest pregame ejection risks of a season and what happened. Most end without an ejection, as risks of a few percent should."
       action={
         <select
           aria-label="Season for highest-risk games"

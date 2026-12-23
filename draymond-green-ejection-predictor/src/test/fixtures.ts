@@ -1,5 +1,5 @@
 /** Test-only payloads. The names and numbers are invented. */
-import type { GameRisk, GameTimeline, Meta, PlayerDetail, ScenarioResult } from '../app/api/types';
+import type { BacktestReport, GameRisk, GameTimeline, Meta, PlayerDetail, ScenarioResult } from '../app/api/types';
 
 export const meta: Meta = {
   version: 'test',
@@ -48,3 +48,37 @@ export const scenario: ScenarioResult = {
   contributions: [{ feature: 'log_eb_tech', label: 'Career technical rate', value: -1.5, odds_multiplier: 2.4 }],
   note: 'Hypothetical scenario.',
 };
+
+const interval = (ci95: [number, number], diff: [number, number] | null) => ({
+  ci95,
+  diff_vs_reference_ci95: diff,
+});
+const metrics = (diff: [number, number] | null) => ({
+  n: 1000, positives: 3, base_rate: 0.003, mean_prediction: 0.003, log_loss: 0.02, brier: 0.003,
+  pr_auc: 0.01, roc_auc: 0.7, ece: 0.001,
+  intervals: {
+    log_loss: interval([0.01, 0.03], diff),
+    brier: interval([0.002, 0.004], diff),
+    pr_auc: interval([0.005, 0.02], diff),
+  },
+  diff_vs_reference: { log_loss: diff ? diff[0] : 0, brier: 0, pr_auc: 0 },
+});
+
+export const backtest = {
+  target: 'ejection', served_model: 'lightgbm', reference_model: 'player_eb',
+  validation: { seasons: [2018, 2019, 2020] },
+  test: {
+    seasons: [2021, 2022, 2023, 2024, 2025],
+    models: { player_eb: metrics(null), lightgbm: metrics([-0.002, -0.001]) },
+  },
+  verdict: {
+    model: 'lightgbm', reference: 'player_eb',
+    outcome: { log_loss: 'better', brier: 'unclear', pr_auc: 'worse' },
+  },
+  trees_vs_logit: {
+    model: 'lightgbm', reference: 'logit',
+    outcome: { log_loss: 'unclear', brier: 'unclear', pr_auc: 'unclear' },
+  },
+  reliability: { lightgbm: [{ n: 500, predicted: 0.003, observed: 0.004, lo: 0.001, hi: 0.01 }] },
+  thresholds: [], by_season: [], spotlight: [],
+} as unknown as BacktestReport;

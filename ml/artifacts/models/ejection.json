@@ -1,0 +1,42 @@
+{
+ "target": "ejection",
+ "features": [
+  "is_home",
+  "playoffs",
+  "season_day",
+  "rest_days",
+  "b2b",
+  "log_mu_ej",
+  "log_mu_tech",
+  "log_mu_flag",
+  "log_games_prior",
+  "log_eb_ej",
+  "log_eb_tech",
+  "log_eb_flag",
+  "log_recent_ej",
+  "log_recent_tech",
+  "log_recent_flag",
+  "recent_fouls",
+  "recent_involvement",
+  "season_techs",
+  "techs_last10",
+  "log_since_tech",
+  "log_since_ej",
+  "team_techs_recent",
+  "opp_draws_techs_recent",
+  "h2h_tech_excess",
+  "last_meeting_techs",
+  "meetings_this_season"
+ ],
+ "platt": [
+  1.0,
+  0.0
+ ],
+ "trained_on": [
+  "1997-98",
+  "2025-26"
+ ],
+ "evaluation": "rolling-origin backtest of the same recipe; this refit is unscored",
+ "family": "lightgbm",
+ "offset": 0.0
+}

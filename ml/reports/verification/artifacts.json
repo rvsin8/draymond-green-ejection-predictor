@@ -1,0 +1,49 @@
+{
+ "checks": {
+  "p_ejection vs stored raw_lightgbm: rows, max relative gap": [
+   694068,
+   0.0004995517692933937
+  ],
+  "p_baseline vs stored raw_player_eb: rows, max relative gap": [
+   694068,
+   0.0004981689537442158
+  ],
+  "p_technical vs stored raw_lightgbm: rows, max relative gap": [
+   694068,
+   0.000497803946941433
+  ],
+  "p_flagrant vs stored cal_logit: rows, max relative gap": [
+   694068,
+   0.0004986505167716704
+  ],
+  "timeline points vs stored predictions: rows, max relative gap": [
+   972244,
+   0.004971417195993588
+  ],
+  "outcome fields that differ from the processed data": 0,
+  "second export, player_games identical": true,
+  "second export, timelines identical": true,
+  "second export, events identical": true,
+  "second export, players identical": true,
+  "second export, player_seasons identical": true,
+  "second export, player_state identical": true,
+  "second export, team_state identical": true,
+  "second export, ejection.json matches": true,
+  "second export, ejection.lgb.txt matches": true,
+  "second export, ejection_rest_of_game.json matches": true,
+  "second export, ejection_rest_of_game.lgb.txt matches": true,
+  "second export, flagrant.json matches": true,
+  "second export, technical.json matches": true,
+  "second export, technical.lgb.txt matches": true,
+  "manifest: files hashed": 24,
+  "manifest: built with": {
+   "python": "3.13.18",
+   "lightgbm": "4.7.0",
+   "numpy": "2.5.5",
+   "polars": "2.2.0",
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1"
+  }
+ },
+ "failures": []
+}

@@ -22,6 +22,8 @@ Test: 140,306 rows, 388 positives (0.277%). Served model, chosen on validation: 
 
 **`lightgbm` vs `logit`**, by 95% paired interval: no clear difference on log_loss, brier, pr_auc.
 
+**Calibration of `lightgbm` on test:** 334 events predicted, 388 happened. Ratio 0.86 [0.75, 0.97]: too low.
+
 Alert thresholds, fixed on validation and applied to test:
 
 | Rule | Flagged | Correct | Precision [95% CI] | Recall |
@@ -59,6 +61,8 @@ Test: 140,306 rows, 4,441 positives (3.165%). Served model, chosen on validation
 **`lightgbm` vs `player_eb`**, by 95% paired interval: better on log_loss, brier, pr_auc.
 
 **`lightgbm` vs `logit`**, by 95% paired interval: better on log_loss, brier, pr_auc.
+
+**Calibration of `lightgbm` on test:** 4376 events predicted, 4,441 happened. Ratio 0.99 [0.95, 1.02]: consistent.
 
 Alert thresholds, fixed on validation and applied to test:
 
@@ -98,6 +102,8 @@ Test: 140,306 rows, 991 positives (0.706%). Served model, chosen on validation: 
 
 **`lightgbm` vs `logit`**, by 95% paired interval: no clear difference on log_loss, brier, pr_auc.
 
+**Calibration of `logit` on test:** 1013 events predicted, 991 happened. Ratio 1.02 [0.96, 1.09]: consistent.
+
 Alert thresholds, fixed on validation and applied to test:
 
 | Rule | Flagged | Correct | Precision [95% CI] | Recall |
@@ -117,3 +123,39 @@ Spotlight players, all out-of-sample folds:
 | Dillon Brooks | 2017-18 to 2025-26 | 581 | 17 | 2.93% | 14.2 | 8.2 |
 | Luka Dončić | 2018-19 to 2025-26 | 569 | 3 | 0.53% | 6.5 | 4.7 |
 | Rasheed Wallace | 2000-01 to 2012-13 | 915 | 3 | 0.33% | 16.8 | 8.1 |
+
+## In-game: ejection in the rest of the game
+
+Test: 830,651 rows, 1,815 positives (0.219%). Served model, chosen on validation: `lightgbm`. Differences are against `state_frequency`.
+
+| Model | Log loss | diff 95% CI | Brier | diff 95% CI | PR-AUC [95% CI] | ROC-AUC | ECE |
+|---|---|---|---|---|---|---|---|
+| `lightgbm` | 0.01440 | [-0.00099, -0.00055] | 0.002173 | [-0.000006, -0.000002] | 0.0088 [0.0070, 0.0111] | 0.781 | 0.00030 |
+| `logit` | 0.01442 | [-0.00097, -0.00053] | 0.002175 | [-0.000005, +0.000000] | 0.0085 [0.0065, 0.0107] | 0.781 | 0.00031 |
+| `state_frequency` | 0.01519 | reference | 0.002177 | reference | 0.0053 [0.0040, 0.0074] | 0.632 | 0.00016 |
+
+**`lightgbm` vs `state_frequency`**, by 95% paired interval: better on log_loss, brier, pr_auc.
+
+**`lightgbm` vs `logit`**, by 95% paired interval: better on brier; no clear difference on log_loss, pr_auc.
+
+**Calibration of `lightgbm` on test:** 1603 events predicted, 1,815 happened. Ratio 0.88 [0.77, 1.00]: too low.
+
+Alert thresholds, fixed on validation and applied to test:
+
+| Rule | Flagged | Correct | Precision [95% CI] | Recall |
+|---|---|---|---|---|
+| max F1 on validation | 2,498 | 62 | 2.48% [1.94%, 3.17%] | 3.42% |
+| top 0.1% on validation | 781 | 22 | 2.82% [1.87%, 4.23%] | 1.21% |
+| top 1.0% on validation | 7,459 | 143 | 1.92% [1.63%, 2.25%] | 7.88% |
+| top 5.0% on validation | 41,657 | 446 | 1.07% [0.98%, 1.17%] | 24.57% |
+
+Frozen-split check (one fit through 2017-18, never refitted): log loss 0.01445, Brier 0.002174, PR-AUC 0.0084.
+
+Spotlight players, all out-of-sample folds:
+
+| Player | Seasons | Rows | Events | Observed | Expected (served) | Expected (`state_frequency`) |
+|---|---|---|---|---|---|---|
+| Draymond Green | 2012-13 to 2025-26 | 7,554 | 93 | 1.23% | 63.5 | 22.1 |
+| Dillon Brooks | 2017-18 to 2025-26 | 4,025 | 51 | 1.27% | 37.6 | 11.5 |
+| Luka Dončić | 2018-19 to 2025-26 | 3,975 | 27 | 0.68% | 35.8 | 12.2 |
+| Rasheed Wallace | 2000-01 to 2012-13 | 6,234 | 86 | 1.38% | 96.6 | 25.0 |

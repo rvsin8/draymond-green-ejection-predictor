@@ -1,0 +1,53 @@
+{
+ "package_version": "0.1.0",
+ "data": {
+  "repository": "https://github.com/shufinskiy/nba_data",
+  "commit": "46488f0f8e1cab58fc1256511ea808166a443a15"
+ },
+ "seasons": [
+  1996,
+  2025
+ ],
+ "test_seasons": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "seed": 20251015,
+ "built_with": {
+  "python": "3.13.18",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1"
+ },
+ "sha256": {
+  "artifacts/models/ejection.json": "d2172be45d0062979191871cbce630e4cde9f4b2cfc01bd5d3b79977030cb6a4",
+  "artifacts/models/ejection.lgb.txt": "46bd2e64aa269b5f602f5c98f9e9b7c183a77e23a94257232d7f44a0c1ebb74a",
+  "artifacts/models/ejection_rest_of_game.json": "8ed2bddab4f458bd399b9bb46b1eb2be7c4fbf3f6b3e5b0b9b69e674a55169b2",
+  "artifacts/models/ejection_rest_of_game.lgb.txt": "7a2a3e4ead5599c6451a8670f477dad75880806078b5a02a67ca433674a17437",
+  "artifacts/models/flagrant.json": "1ee54ea811a6cc05ab88d76874e40977f1f230526034b950689228ff4031e5ab",
+  "artifacts/models/technical.json": "0f927650522b8e8eb9116960e12f7b1c55a4345d636e97b95c6553a839d58b8a",
+  "artifacts/models/technical.lgb.txt": "00a628b2565a7c5b3a2ee46200be7f1a4586f60e1ade7b66457b1b1caebd4214",
+  "artifacts/tables/events.parquet": "1b4a98d9e58928aec7bca9f392845678659cca6af79db5d3f88d3edbe5e7bfc8",
+  "artifacts/tables/player_games.parquet": "da2d38448dd156a24af6b9626ab587c90e446dada0481f3dcf4c3c1344600608",
+  "artifacts/tables/player_seasons.parquet": "bf646e1923938bcd9eed15a4f3a96b1936ae9321aeec23419201aafab6cfca6b",
+  "artifacts/tables/player_state.parquet": "fb3daf3bc9a4fb42546312211165c6a9676deb76ad89b29ea9a190958adcb8a7",
+  "artifacts/tables/players.parquet": "682973205fe41ca5457bb44347c98d8a7564abe17e1e23e0368ac1f76ad899f4",
+  "artifacts/tables/team_state.parquet": "d081e05558a273c434e8ba7798d50ff782b70b66115263f58084f9973a61b179",
+  "artifacts/tables/timelines.parquet": "613d91478c6a461bbe1cdab19781e83b5f1c6dc805f97ec5fa77cce52e1c2643",
+  "data_manifest.json": "696a2f70e6b99aad9ff5d186c8682a7d9757c2e8d0225b66a4c8ca11984f39cb",
+  "reports/data_quality.json": "5e629ce4bd275e753361fdbd168910dc22515b94c7b7b2e76eb5a09b66d66f8a",
+  "reports/metrics/ejection.json": "449b7bd9c5887905744a31a48dee03d8e877b2f0656d45952068890e4bb834ab",
+  "reports/metrics/ejection_rest_of_game.json": "4beb6e125e5035b857890959b02f973b5decf8c2921e4edcd2f128af138ef472",
+  "reports/metrics/flagrant.json": "1bc8acee4be12db7bb1da71df70548631edfcee58aad19aa9a430e59938567ea",
+  "reports/metrics/technical.json": "6b2ead47c1a16e5018b397dfed9faa7255a156a2d6fcf8aedd5ae645fdd7fda5",
+  "reports/tuning/ejection.json": "b2d22a7f714428f5276b11a5e15e937dddbc8ad55c882a73db6eb1263d718d6d",
+  "reports/tuning/ejection_rest_of_game.json": "5fd164b2756d9840ea7ba914ff936c56289f13b165d02c6358f0350b5f120cc7",
+  "reports/tuning/flagrant.json": "1c348eb83ba0904905fb0bf53a1b9201240c731ec4e0900bf087b75a4bbbda29",
+  "reports/tuning/technical.json": "78ecba3feb759503ec7ea438584faac80c60d1d3f1941b32b8e564af6c44bfa2"
+ }
+}

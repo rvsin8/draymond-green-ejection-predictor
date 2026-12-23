@@ -104,6 +104,25 @@ def expected_calibration_error(y, p, bins: int = 10) -> float:
     return float(sum(b["n"] * abs(b["predicted"] - b["observed"]) for b in table) / len(y))
 
 
+def expected_vs_observed(y, p, games) -> dict:
+    """Ratio of predicted to actual events, with a game-clustered interval.
+
+    Deciles and Brier barely move when rare risks are all 15% too low; this does.
+    """
+    _, cluster = np.unique(games, return_inverse=True)
+    observed = np.bincount(cluster, weights=y)
+    expected = np.bincount(cluster, weights=p)
+    ratio = expected.sum() / observed.sum()
+    n = len(observed)
+    se = np.sqrt(((expected - ratio * observed) ** 2).sum() * n / (n - 1)) / observed.sum()
+    lo, hi = float(ratio - 1.96 * se), float(ratio + 1.96 * se)
+    return {
+        "expected": float(expected.sum()), "observed": int(observed.sum()),
+        "ratio": float(ratio), "ratio_ci95": [lo, hi],
+        "verdict": "too low" if hi < 1 else "too high" if lo > 1 else "consistent",
+    }  # fmt: skip
+
+
 def point_metrics(y, p) -> dict:
     y, p = np.asarray(y), np.asarray(p, dtype=np.float64)
     return {

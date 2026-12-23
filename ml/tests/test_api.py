@@ -1,5 +1,7 @@
 """API contract tests against the committed serving artifacts."""
 
+import shutil
+
 import numpy as np
 import polars as pl
 import pytest
@@ -11,7 +13,10 @@ if not (config.ARTIFACT_DIR / "tables").exists():
 
 from fastapi.testclient import TestClient
 
+from ejection_lab import api as api_module
 from ejection_lab.api import app, store
+from ejection_lab.export import ArtifactMismatch, check_manifest
+from ejection_lab.report import write_markdown
 
 DRAYMOND, BROOKS, LUKA, SHEED = config.SPOTLIGHT_PLAYERS
 client = TestClient(app)
@@ -69,6 +74,13 @@ def test_timeline_stops_after_an_ejection():
     t = get(f"/players/{DRAYMOND}/games/{game['game_id']}/timeline")
     out = next(e["minute"] for e in t["events"] if e["kind"] == "ejection")
     assert all(p["minute"] < out for p in t["points"])
+    same_time = [e["kind"] for e in t["events"] if e["minute"] == out]
+    assert same_time[-1] == "ejection"
+
+
+def test_coverage_counts_only_games_with_play_by_play():
+    t = get("/data-quality")["totals"]
+    assert (t["games"], t["scheduled_games"]) == (37_983, 37_986)
 
 
 def test_compare_preserves_order_and_limits():
@@ -142,3 +154,61 @@ def test_stored_predictions_reproduce_reported_test_metrics():
 def test_openapi_documents_every_route():
     paths = client.get("/openapi.json").json()["paths"]
     assert {f"{V1}/players", f"{V1}/scenario/pregame", f"{V1}/data-quality"} <= set(paths)
+
+
+def test_every_player_has_a_usable_name():
+    names = store().players["name"]
+    assert names.null_count() == 0 and (names.str.len_chars() > 2).all()
+    unnamed = store().players.filter(pl.col("name").str.starts_with("Unnamed"))
+    for pid in unnamed["person_id"]:
+        assert get(f"/players/{pid}")["name"].endswith(f"{pid})")
+
+
+def test_scenarios_are_scored_by_the_exported_model():
+    """Recompute API answers from the files on disk, for every target."""
+    import json
+
+    import lightgbm as lgb
+
+    for target in config.PREGAME_TARGETS:
+        r = post("/scenario/pregame", {"player_id": BROOKS, "target": target, "season_techs": 5})
+        folder = config.ARTIFACT_DIR / "models"
+        spec = json.loads((folder / f"{target}.json").read_text())
+        rows = api_module._state_row(BROOKS).with_columns(
+            is_home=pl.lit(True), playoffs=pl.lit(False), rest_days=pl.lit(2),
+            season_day=pl.lit(60), season_techs=pl.lit(5),
+        )  # fmt: skip
+        x = api_module.finish(rows).select(spec["features"]).to_numpy().astype(float)
+        if spec["family"] == "lightgbm":
+            booster = lgb.Booster(model_file=str(folder / f"{target}.lgb.txt"))
+            z = booster.predict(x, raw_score=True)[0] - spec["offset"]
+        else:
+            z = ((x[0] - spec["mean"]) / spec["scale"]) @ spec["coef"] + spec["intercept"]
+        slope, intercept = spec["platt"]
+        assert r["probability"] == pytest.approx(1 / (1 + np.exp(-(slope * z + intercept))))
+
+
+def test_every_target_reports_all_three_model_families():
+    for target, report in store().metrics.items():
+        assert {"logit", "lightgbm", report["reference_model"]} <= set(report["test"]["models"])
+        assert set(report["trees_vs_logit"]["outcome"]) == {"log_loss", "brier", "pr_auc"}, target
+
+
+def test_results_page_matches_the_metrics_files(tmp_path, monkeypatch):
+    committed = (config.REPORT_DIR / "RESULTS.md").read_text()
+    (tmp_path / "metrics").symlink_to(config.REPORT_DIR / "metrics")
+    monkeypatch.setattr(config, "REPORT_DIR", tmp_path)
+    write_markdown()
+    assert (tmp_path / "RESULTS.md").read_text() == committed
+
+
+@pytest.mark.parametrize("victim", ["models/ejection.json", "tables/players.parquet"])
+def test_tampered_or_stale_artifacts_are_refused(tmp_path, monkeypatch, victim):
+    copy = tmp_path / "artifacts"
+    shutil.copytree(config.ARTIFACT_DIR, copy)
+    monkeypatch.setattr(config, "ARTIFACT_DIR", copy)
+    check_manifest()
+    path = copy / victim
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ArtifactMismatch, match=victim):
+        check_manifest()

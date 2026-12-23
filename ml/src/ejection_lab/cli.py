@@ -118,6 +118,7 @@ def export(args) -> None:
     for t in ALL_TARGETS:
         rows = pl.read_parquet(f"{_feature_path(t)}.parquet")
         ex.export_scenario_model(rows, preds[t], reports[t])
+    ex.write_manifest()
 
 
 STEPS = {

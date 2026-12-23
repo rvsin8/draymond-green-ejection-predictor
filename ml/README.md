@@ -88,6 +88,9 @@ ejections agree for more than 99.99% of player-games.
   the foul, so using them would leak the outcome.
 - 104 rows for players who never entered the game (7 ejections, mostly bench players) are excluded.
   Coaches are not modelled.
+- One player-game (id 1032, 1997-11-15) has two flagrant-1 fouls and no ejection. It counts as not
+  ejected and is not flagged as unverified.
+- Two players (ids 471 and 775) have no name in any source and are shown as "Unnamed player".
 
 ## Prediction targets
 
@@ -136,6 +139,68 @@ unresampled seasons.
 
 Hyperparameters were chosen on 2018-19 to 2020-21, so backtest folds up to 2020-21 are mildly
 optimistic. The test seasons are not affected.
+
+## Verification
+
+The scripts in `verification/` check the results without trusting the code that made them. Their
+output is in [`reports/verification/`](reports/verification). They need the rebuilt `data/` directory
+and the source archives, so CI does not run them. From this directory, get the archives (about 460 MB,
+including the `cdnnba` files the pipeline never reads):
+
+```bash
+git clone --filter=blob:none --no-checkout https://github.com/shufinskiy/nba_data ../../nba_data
+```
+
+```bash
+git -C ../../nba_data checkout 46488f0f8e1cab58fc1256511ea808166a443a15 -- datasets
+```
+
+Rebuild from them, about 30 minutes on 4 cores and 16 GB:
+
+```bash
+uv run ejection-lab --source-dir ../../nba_data all
+```
+
+Then run each check:
+
+```bash
+uv run python verification/audit_data.py ../../nba_data
+```
+
+```bash
+uv run python verification/verify_leakage.py ../../nba_data
+```
+
+```bash
+uv run python verification/verify_metrics.py
+```
+
+```bash
+uv run python verification/verify_artifacts.py
+```
+
+| Check | Result |
+|---|---|
+| Duplicates | none by player and game, or by player and date |
+| Teams | 0 mismatches in 758,134 rows against play-by-play and 744,871 against the shot chart |
+| Ejections re-read from text | 2,012 found, 2,008 by the pipeline. Six are players who never entered; two only the pipeline finds. |
+| Test-season labels against `cdnnba` | all of its ejections of players who entered are here; 10 of ours are missing there, each backed by two technicals or a flagrant 2 |
+| Player identity | 14 ids carry several spellings of one person's name; 12 pairs of different players share a name and stay separate |
+| Future deleted, or same-day results scrambled | no feature changes; a planted leak is detected |
+| Single folds refitted on earlier rows only | same predictions (LightGBM to 1e-17, logistic to 0.004%) |
+| Log loss, Brier, PR-AUC, ROC-AUC, thresholds, totals | recomputed independently, all match |
+| Paired intervals | every verdict holds with a second method that resamples games |
+| Resampling players instead of games | two verdicts change, both logistic regression against the baseline on Brier: unclear becomes better |
+| Served tables | equal the stored predictions to the rounding used (4 digits, timelines 3) |
+| Second export | identical models and tables |
+
+The browser check opens every page at desktop and phone size against a running API that serves the
+built frontend. It fails on errors, missing labels, sideways scrolling, or a percentage the API did
+not send. It needs [Playwright](https://playwright.dev) with Chromium:
+
+```bash
+node verification/browser_smoke.cjs http://localhost:8000 screenshots
+```
 
 ## API
 

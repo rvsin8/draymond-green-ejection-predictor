@@ -26,7 +26,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import __version__, config
-from .export import ALL_TARGETS, ServedModel
+from .export import ALL_TARGETS, ServedModel, check_manifest
 from .features import add_ingame_interactions, finish
 
 PregameTarget = Literal["ejection", "technical", "flagrant"]
@@ -88,6 +88,7 @@ class Store:
         self.players = read("players").with_columns(
             pl.col("name").map_elements(_fold, return_dtype=pl.String).alias("search")
         )
+        self.manifest = check_manifest()
         reports = config.REPORT_DIR
         self.metrics = {
             t: json.loads((reports / "metrics" / f"{t}.json").read_text()) for t in ALL_TARGETS
@@ -286,6 +287,9 @@ def meta() -> dict:
             {"player_id": k, "name": v} for k, v in config.SPOTLIGHT_PLAYERS.items()
         ],
         "teams": s.team_state["team"].sort().to_list(),
+        "artifacts": {
+            k: s.manifest[k] for k in ("package_version", "built_with", "seasons", "test_seasons")
+        },
         "source": {
             "repository": config.UPSTREAM_REPO, "commit": config.UPSTREAM_COMMIT,
             "license": config.UPSTREAM_LICENSE,
@@ -361,7 +365,10 @@ def game_timeline(player_id: int, game_id: int) -> GameTimeline:
         points = [TimelinePoint(minute=m, p=p) for m, p in zip(r["minute"], r["p"], strict=True)]
     events = [
         TimelineEvent(minute=round(e["elapsed"] / 60, 2), kind=e["kind"])
-        for e in s.events.filter(match).sort("elapsed").iter_rows(named=True)
+        # An ejection logged at the same clock time as its technicals comes last.
+        for e in s.events.filter(match)
+        .sort("elapsed", pl.col("kind") == "ejection", maintain_order=True)
+        .iter_rows(named=True)
     ]
     return GameTimeline(
         player_id=player_id, game=_game(game.row(0, named=True)), points=points, events=events

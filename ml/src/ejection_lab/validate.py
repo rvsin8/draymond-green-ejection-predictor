@@ -63,7 +63,9 @@ def validate(tables: dict[str, pl.DataFrame], meta: dict) -> dict:
     return {
         "seasons": per_season.to_dicts(),
         "totals": {
-            "games": games.height,
+            # Games with play-by-play; the schedule can hold a few without any.
+            "games": pg["game_id"].n_unique(),
+            "scheduled_games": int(per_season["expected_games"].sum()),
             "player_games": pg.height,
             "players": pg["person_id"].n_unique(),
             "ejections": int(pg["ejected"].sum()),

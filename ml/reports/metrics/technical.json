@@ -599,6 +599,78 @@
    ]
   }
  },
+ "totals": {
+  "league_rate": {
+   "expected": 4599.7230778422345,
+   "observed": 4441,
+   "ratio": 1.035740391317774,
+   "ratio_ci95": [
+    0.9990228656431487,
+    1.0724579169923993
+   ],
+   "verdict": "consistent"
+  },
+  "player_rate": {
+   "expected": 4603.666767796981,
+   "observed": 4441,
+   "ratio": 1.0366284097718939,
+   "ratio_ci95": [
+    1.0004542098283709,
+    1.0728026097154169
+   ],
+   "verdict": "too high"
+  },
+  "player_eb": {
+   "expected": 4608.55121905779,
+   "observed": 4441,
+   "ratio": 1.0377282636923644,
+   "ratio_ci95": [
+    1.0016665577892092,
+    1.0737899695955195
+   ],
+   "verdict": "too high"
+  },
+  "logit_context": {
+   "expected": 4590.523590441495,
+   "observed": 4441,
+   "ratio": 1.0336689012478033,
+   "ratio_ci95": [
+    0.9976138767056754,
+    1.0697239257899314
+   ],
+   "verdict": "consistent"
+  },
+  "logit": {
+   "expected": 4544.902214857528,
+   "observed": 4441,
+   "ratio": 1.0233961303439603,
+   "ratio_ci95": [
+    0.9879590374000241,
+    1.0588332232878965
+   ],
+   "verdict": "consistent"
+  },
+  "logit_player": {
+   "expected": 4617.062071243201,
+   "observed": 4441,
+   "ratio": 1.0396446906649857,
+   "ratio_ci95": [
+    1.0035097868452558,
+    1.0757795944847155
+   ],
+   "verdict": "too high"
+  },
+  "lightgbm": {
+   "expected": 4376.126154583577,
+   "observed": 4441,
+   "ratio": 0.9853920636306185,
+   "ratio_ci95": [
+    0.9513920291190019,
+    1.019392098142235
+   ],
+   "verdict": "consistent"
+  }
+ },
  "reliability": {
   "league_rate": [
    {

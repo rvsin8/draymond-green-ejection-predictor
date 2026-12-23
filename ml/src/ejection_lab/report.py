@@ -58,6 +58,11 @@ def section(r: dict) -> list[str]:
     for v in (r["verdict"], r["trees_vs_logit"]):
         if v["outcome"]:
             lines += ["", _outcome_line(v)]
+    t = r["totals"][r["served_model"]]
+    lo, hi = t["ratio_ci95"]
+    lines += ["", f"**Calibration of `{r['served_model']}` on test:** {t['expected']:.0f} events "
+              f"predicted, {t['observed']:,} happened. Ratio {t['ratio']:.2f} "
+              f"[{lo:.2f}, {hi:.2f}]: {t['verdict']}."]  # fmt: skip
     lines += [
         "", "Alert thresholds, fixed on validation and applied to test:", "",
         "| Rule | Flagged | Correct | Precision [95% CI] | Recall |",

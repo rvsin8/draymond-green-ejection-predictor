@@ -172,7 +172,7 @@ def evaluate(
 
     reps = 200 if target == config.INGAME_TARGET else 500
     test_result = summarise(test, target, cols, reference, reps)
-    yt, pt, _ = _xy(test, target, cols)
+    yt, pt, gt = _xy(test, target, cols)
 
     # Same metrics if every unverified label is assumed to be an ejection.
     sensitivity = None
@@ -209,6 +209,7 @@ def evaluate(
         },
         "verdict": verdict(test_result, served, reference),
         "trees_vs_logit": trees_vs_logit(test, target, cols, reps),
+        "totals": {m: metrics.expected_vs_observed(yt, pt[m], gt) for m in pt},
         "reliability": {m: metrics.reliability(yt, pt[m]) for m in pt},
         "thresholds": thresholds(valid, test, target, cols[served]),
         "by_season": by_season(scored, target, cols),

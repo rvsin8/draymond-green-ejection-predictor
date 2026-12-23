@@ -2,15 +2,26 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import platform
 import shutil
+from importlib.metadata import version
 
 import lightgbm as lgb
 import numpy as np
 import polars as pl
 
-from . import config
-from .features import PRIOR_GAMES, add_targets, build_pregame, eligible, league_priors
+from . import __version__, config
+from .features import (
+    INGAME_FEATURES,
+    PREGAME_FEATURES,
+    PRIOR_GAMES,
+    add_targets,
+    build_pregame,
+    eligible,
+    league_priors,
+)
 from .models import LightGBM, Logit, Platt, build_model, sigmoid
 from .tune import load_tuned
 
@@ -97,6 +108,66 @@ def export_scenario_model(rows: pl.DataFrame, preds: pl.DataFrame, report: dict)
 
 
 # --------------------------------------------------------------------------
+# Manifest: ties models, tables and reports to one data version
+# --------------------------------------------------------------------------
+class ArtifactMismatch(RuntimeError):
+    """Models, tables and reports on disk were not produced together."""
+
+
+def _digests() -> dict[str, str]:
+    files = {f"artifacts/{p.relative_to(config.ARTIFACT_DIR).as_posix()}": p
+             for p in config.ARTIFACT_DIR.rglob("*") if p.is_file()}  # fmt: skip
+    files.pop("artifacts/manifest.json", None)
+    reports = [config.REPORT_DIR / "data_quality.json"]
+    for folder in ("metrics", "tuning"):
+        reports += (config.REPORT_DIR / folder).glob("*.json")
+    files |= {f"reports/{p.relative_to(config.REPORT_DIR).as_posix()}": p for p in reports}
+    files["data_manifest.json"] = config.MANIFEST_PATH
+    return {k: hashlib.sha256(files[k].read_bytes()).hexdigest() for k in sorted(files)}
+
+
+def write_manifest() -> None:
+    manifest = {
+        "package_version": __version__,
+        "data": {"repository": config.UPSTREAM_REPO, "commit": config.UPSTREAM_COMMIT},
+        "seasons": [config.FIRST_SEASON, config.LAST_SEASON],
+        "test_seasons": list(config.TEST_SEASONS),
+        "seed": config.SEED,
+        "built_with": {"python": platform.python_version()}
+        | {p: version(p) for p in ("lightgbm", "numpy", "polars", "scikit-learn", "scipy")},
+        "sha256": _digests(),
+    }
+    (config.ARTIFACT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+
+
+def check_manifest() -> dict:
+    """Return the manifest, or raise if any file or setting has drifted from it."""
+    path = config.ARTIFACT_DIR / "manifest.json"
+    if not path.exists():
+        raise ArtifactMismatch(f"{path} is missing; run `ejection-lab export`")
+    manifest = json.loads(path.read_text())
+    now = _digests()
+    problems = [k for k in now.keys() | manifest["sha256"].keys()
+                if now.get(k) != manifest["sha256"].get(k)]  # fmt: skip
+    expected = {
+        "package_version": __version__,
+        "data": {"repository": config.UPSTREAM_REPO, "commit": config.UPSTREAM_COMMIT},
+        "test_seasons": list(config.TEST_SEASONS),
+    }
+    problems += [k for k, v in expected.items() if manifest[k] != v]
+    for target in ALL_TARGETS:
+        model = ServedModel.load(target)
+        features = INGAME_FEATURES if target == config.INGAME_TARGET else PREGAME_FEATURES
+        if model.features != features or model.spec["target"] != target:
+            problems.append(f"{target}: features differ from the code")
+        if model.booster is not None and model.booster.feature_name() != features:
+            problems.append(f"{target}: booster features differ from its spec")
+    if problems:
+        raise ArtifactMismatch("artifacts do not match their manifest: " + "; ".join(problems))
+    return manifest
+
+
+# --------------------------------------------------------------------------
 # Serving tables
 # --------------------------------------------------------------------------
 def next_game_state(pg: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
@@ -169,6 +240,10 @@ def player_tables(pg: pl.DataFrame, names: pl.DataFrame, reports: dict):
             *totals,
         )
         .join(names, on="person_id")
+        # Two 1996-97 players are unnamed in every source file.
+        .with_columns(
+            pl.col("name").fill_null(pl.format("Unnamed player (NBA id {})", "person_id"))
+        )
     )
     # Career posterior for the ejection rate under the final league prior.
     m = float(PRIOR_GAMES["ej"])

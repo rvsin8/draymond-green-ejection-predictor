@@ -1,0 +1,52 @@
+{
+ "checks": {
+  "future deleted after 2004-11-19, max feature change": 0.0,
+  "outcomes scrambled on 2004-11-19, max feature change": 0.0,
+  "control: same scramble seen in the week after 2004-11-19": 5.991464614868164,
+  "future deleted after 2016-04-20, max feature change": 0.0,
+  "outcomes scrambled on 2016-04-20, max feature change": 0.0,
+  "control: same scramble seen in the week after 2016-04-20": 49.0,
+  "future deleted after 2023-12-13, max feature change": 0.0,
+  "outcomes scrambled on 2023-12-13, max feature change": 0.0,
+  "control: same scramble seen in the week after 2023-12-13": 52.0,
+  "history recounts that differ (of 400 rows)": 0,
+  "2023 play-by-play cut at 12 min, max state change": 0.0,
+  "2023 play-by-play cut at 24 min, max state change": 0.0,
+  "2023 play-by-play cut at 42 min, max state change": 0.0,
+  "2025 play-by-play cut at 12 min, max state change": 0.0,
+  "2025 play-by-play cut at 24 min, max state change": 0.0,
+  "2025 play-by-play cut at 42 min, max state change": 0.0,
+  "ejection 2022 LightGBM refit on earlier dates, max |dp|": 3.469446951953614e-18,
+  "ejection 2022 logistic refit (own solver), max relative dp": 3.8997732481727e-05,
+  "ejection 2022 strongest single features (ROC-AUC)": [
+   [
+    "log_recent_tech",
+    0.786
+   ],
+   [
+    "log_eb_tech",
+    0.771
+   ],
+   [
+    "season_techs",
+    0.732
+   ]
+  ],
+  "ejection_rest_of_game 2022 LightGBM refit on earlier dates, max |dp|": 6.938893903907228e-18,
+  "ejection_rest_of_game 2022 strongest single features (ROC-AUC)": [
+   [
+    "log_recent_tech",
+    0.779
+   ],
+   [
+    "log_eb_tech",
+    0.762
+   ],
+   [
+    "season_techs",
+    0.729
+   ]
+  ]
+ },
+ "failures": []
+}

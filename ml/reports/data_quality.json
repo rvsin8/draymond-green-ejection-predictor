@@ -1022,7 +1022,8 @@
   }
  ],
  "totals": {
-  "games": 37986,
+  "games": 37983,
+  "scheduled_games": 37986,
   "player_games": 786702,
   "players": 2861,
   "ejections": 2070,

@@ -599,6 +599,78 @@
    ]
   }
  },
+ "totals": {
+  "league_rate": {
+   "expected": 344.0122954344307,
+   "observed": 388,
+   "ratio": 0.8866296274083266,
+   "ratio_ci95": [
+    0.7768499228208198,
+    0.9964093319958335
+   ],
+   "verdict": "too low"
+  },
+  "player_rate": {
+   "expected": 396.95750131342845,
+   "observed": 388,
+   "ratio": 1.0230863435913105,
+   "ratio_ci95": [
+    0.8964628664365942,
+    1.1497098207460266
+   ],
+   "verdict": "consistent"
+  },
+  "player_eb": {
+   "expected": 355.9617730635706,
+   "observed": 388,
+   "ratio": 0.9174272501638417,
+   "ratio_ci95": [
+    0.8039689075669476,
+    1.0308855927607359
+   ],
+   "verdict": "consistent"
+  },
+  "logit_context": {
+   "expected": 400.0719546392189,
+   "observed": 388,
+   "ratio": 1.0311132851526261,
+   "ratio_ci95": [
+    0.9038846791262289,
+    1.1583418911790233
+   ],
+   "verdict": "consistent"
+  },
+  "logit": {
+   "expected": 399.3000822529698,
+   "observed": 388,
+   "ratio": 1.0291239233323963,
+   "ratio_ci95": [
+    0.9021265844546067,
+    1.156121262210186
+   ],
+   "verdict": "consistent"
+  },
+  "logit_player": {
+   "expected": 421.82830017927813,
+   "observed": 388,
+   "ratio": 1.0871863406682427,
+   "ratio_ci95": [
+    0.9529108631722485,
+    1.221461818164237
+   ],
+   "verdict": "consistent"
+  },
+  "lightgbm": {
+   "expected": 333.6947833474444,
+   "observed": 388,
+   "ratio": 0.8600381014109392,
+   "ratio_ci95": [
+    0.7539493301133223,
+    0.966126872708556
+   ],
+   "verdict": "too low"
+  }
+ },
  "reliability": {
   "league_rate": [
    {

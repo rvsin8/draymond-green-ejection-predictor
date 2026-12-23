@@ -1,5 +1,5 @@
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router';
-import { api, useApi } from './api/client';
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router';
+import { api, useApi, useServerWaking } from './api/client';
 import { DemoPage } from './demo/DemoPage';
 import { shortDate } from './lib/format';
 import { MetaContext } from './lib/meta';
@@ -76,8 +76,26 @@ function App() {
             </footer>
           )}
         </div>
+        <WakingNotice />
       </div>
     </MetaContext.Provider>
+  );
+}
+
+function WakingNotice() {
+  const waking = useServerWaking();
+  const mock = useLocation().pathname === '/demo'; // needs no server
+  return (
+    <div
+      role="status"
+      className="fixed inset-x-4 bottom-4 z-50 flex justify-center pointer-events-none"
+    >
+      {waking && !mock && (
+        <p className="rounded-xl border border-amber-400/40 bg-slate-900 px-4 py-3 text-sm text-amber-100 shadow-lg">
+          Waking up the server, this can take a minute.
+        </p>
+      )}
+    </div>
   );
 }
 

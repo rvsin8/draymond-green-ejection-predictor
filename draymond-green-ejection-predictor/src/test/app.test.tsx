@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -22,11 +22,14 @@ const ROUTES: [RegExp, Handler][] = [
 
 const calls: { path: string; body: unknown }[] = [];
 let online = true;
+let asleep: Promise<void> | null = null;
 
 beforeEach(() => {
   online = true;
+  asleep = null;
   calls.length = 0;
   vi.stubGlobal('fetch', async (input: string, init?: RequestInit) => {
+    await asleep;
     if (!online) throw new TypeError('Failed to fetch');
     const url = new URL(input, 'http://test');
     calls.push({ path: url.pathname, body: init?.body ? JSON.parse(String(init.body)) : null });
@@ -128,6 +131,47 @@ describe('interaction', () => {
     open('/player/203110');
     const table = await screen.findByRole('table', { name: /Predicted and actual/, hidden: true });
     expect(within(table).getByText('Ejected')).toBeInTheDocument();
+  });
+});
+
+describe('a sleeping server', () => {
+  const message = /Waking up the server/;
+  const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+  let wake = () => {};
+  beforeEach(() => {
+    vi.useFakeTimers();
+    asleep = new Promise((resolve) => (wake = resolve));
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('is explained after a few seconds, until the data arrives', async () => {
+    open('/player/203110');
+    await wait(3_900);
+    expect(screen.queryByText(message)).toBeNull();
+    await wait(200);
+    expect(screen.getByText(message).closest('[role=status]')).not.toBeNull();
+    wake();
+    await wait(0);
+    expect(screen.queryByText(message)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Test Forward' })).toBeInTheDocument();
+  });
+
+  it('gives way to the error if the server never comes up', async () => {
+    open('/player/203110');
+    await wait(5_000);
+    online = false;
+    wake();
+    await wait(0);
+    expect(screen.queryByText(message)).toBeNull();
+    expect(screen.getAllByText(/not reachable/).length).toBeGreaterThan(0);
+  });
+
+  it('is not mentioned on the mock page, which needs no server', async () => {
+    open('/demo');
+    await wait(5_000);
+    expect(screen.queryByText(message)).toBeNull();
+    wake();
+    await wait(0);
   });
 });
 

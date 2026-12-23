@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type {
   BacktestReport,
   DataQuality,
@@ -25,7 +25,38 @@ export class ApiError extends Error {
   }
 }
 
+// A free host stops the API when idle and takes about a minute to start it again.
+// Answers normally take well under a second, so a longer wait usually means that.
+const SLOW_MS = 4_000;
+let slowRequests = 0;
+const listeners = new Set<() => void>();
+const changeSlow = (by: number) => {
+  slowRequests += by;
+  listeners.forEach((notify) => notify());
+};
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => void listeners.delete(notify);
+};
+
+/** True while any request has been waiting longer than `SLOW_MS`. */
+export const useServerWaking = () => useSyncExternalStore(subscribe, () => slowRequests > 0);
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let slow = false;
+  const timer = setTimeout(() => {
+    slow = true;
+    changeSlow(1);
+  }, SLOW_MS);
+  try {
+    return await send<T>(path, init);
+  } finally {
+    clearTimeout(timer);
+    if (slow) changeSlow(-1);
+  }
+}
+
+async function send<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(BASE + path, init);

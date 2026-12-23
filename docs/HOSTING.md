@@ -33,7 +33,8 @@ does not answer within two minutes, the build stops and the published site stays
 ## What to expect from the free plan
 
 - Render's free services [sleep after 15 minutes without traffic](https://render.com/articles/do-render-apps-sleep-or-have-cold-starts)
-  and take about a minute to wake. The first visitor waits that long. A paid instance does not sleep.
+  and take about a minute to wake. The first visitor waits that long, and
+  the site tells them the server is waking up. A paid instance does not sleep.
 - The free plan has 512 MB of memory. The container used about 200 MB in a full run through every page,
   and started in 22 seconds when limited to a tenth of a CPU.
 

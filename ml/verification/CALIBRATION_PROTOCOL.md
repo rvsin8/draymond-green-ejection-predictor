@@ -1,0 +1,36 @@
+# Ejection calibration protocol
+
+Written and committed before any candidate below was scored.
+
+**Problem.** On 2021-22 to 2025-26 the served models predicted 0.86 (pregame) and 0.88 (in-game) of
+the ejections that happened. The calibration choice had been made on three seasons.
+
+**What is already known.** Those test results have been seen, including that some other variants would
+have come closer. The test seasons are therefore not used for any choice below, and their new score
+is a repeat test, not a fresh one.
+
+**Fixed.** The base models, their stored raw backtest predictions and the served family (LightGBM).
+Nothing is retrained. Technical and flagrant models are not touched; their totals already match.
+
+**Candidates.** All are fitted only on out-of-sample predictions with recorded labels, dated before
+the predictions they adjust. With fewer than 50 past events the raw prediction is kept.
+
+| Name | Adjustment |
+|---|---|
+| `raw` | none |
+| `platt_3`, `platt_5`, `platt_10` | slope and intercept, refitted each season on the previous 3, 5 or 10 |
+| `shift_1`, `shift_2`, `shift_3`, `shift_5` | intercept only, same schedule |
+| `daily_80`, `daily_160`, `daily_320`, `daily_640` | intercept only, updated after each game date; past dates lose half their weight every 80, 160, 320 or 640 game dates |
+
+**Selection data.** 2003-04 to 2020-21. The script drops later seasons when it loads the file.
+
+**Rule, applied to each ejection target separately.**
+
+1. Keep candidates whose total predicted/observed ratio has a 95% interval (whole games resampled)
+   that contains 1.
+2. Of those, take the lowest log loss.
+3. If none passes step 1, change nothing and report that.
+
+**Then** score the chosen variant once on 2021-22 to 2025-26 and report it whatever it shows,
+including any metric that gets worse. The gate is the same as before: the 95% interval of the ratio
+contains 1.

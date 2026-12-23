@@ -65,3 +65,27 @@ seasons therefore continues one that was already visible before them.
 to 16% (pregame) and from 25% to 19% (in-game). It was not adopted: preferring it means changing the
 rule after seeing the results. It has not been scored on the test seasons. A fair confirmation needs
 2026-27 games, which the source does not have yet.
+
+---
+
+# Amendment: daily update adopted
+
+Written and committed before the daily update was scored on the test seasons.
+
+The project owner chose to use `daily_80` for both ejection targets after reading the outcome above.
+This overrides the rule, so it is a judgement made with knowledge of the test shortfall, not a
+result of the protocol.
+
+**What changes.** After each game date, ejection predictions for later dates are shifted by one common
+amount in log odds: the log of observed over predicted ejections on all earlier dates, where a date
+loses half its weight every 80 game dates. LightGBM and logistic regression get the same treatment.
+The historical-rate baselines, the technical and flagrant models, and all trained trees stay as they are.
+
+**What will be reported on 2021-22 to 2025-26, whatever it shows**
+
+1. Predicted/observed ratio with its 95% interval. The gate is unchanged: the interval contains 1.
+2. Log loss, Brier and PR-AUC against the same model without the update.
+3. The same scores against the baseline, both as it is and with the same daily update, because the
+   update itself could otherwise be mistaken for skill of the model.
+
+It is scored once. The half-life will not be adjusted afterwards.

@@ -2,7 +2,7 @@ import { Check, Minus, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { api, useApi } from '../api/client';
-import type { BacktestReport, ReliabilityBin, Target } from '../api/types';
+import type { BacktestReport, ReliabilityBin, Target, Verdict } from '../api/types';
 import { DataTable, KindBadge, LoadState, Panel, StatTile, selectClass } from '../components/Panel';
 import { GRID, INK_MUTED, SERIES, SURFACE, niceScale } from '../lib/chart';
 import { MODEL_LABELS, TARGET_LABELS, percent, seasonLabel, shortDate } from '../lib/format';
@@ -51,10 +51,6 @@ export function BacktestPage() {
 
 function Headline({ report }: { report: BacktestReport }) {
   const served = report.test.models[report.served_model];
-  const entries = Object.entries(report.verdict.outcome) as [
-    keyof typeof METRIC_NAMES,
-    keyof typeof OUTCOMES,
-  ][];
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -81,22 +77,34 @@ function Headline({ report }: { report: BacktestReport }) {
           validation seasons. Against <strong className="text-white">{name(report.reference_model)}</strong> on
           the test seasons:
         </p>
-        <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-          {entries.map(([metric, outcome]) => {
-            const { Icon, color, text } = OUTCOMES[outcome];
-            return (
-              <li key={metric} className="flex items-center gap-1.5">
-                <Icon className={`w-4 h-4 ${color}`} aria-hidden />
-                {METRIC_NAMES[metric]}: {text}
-              </li>
-            );
-          })}
-        </ul>
+        <Outcomes verdict={report.verdict} />
+        <p className="mt-3">Gradient boosting against logistic regression, both using every feature:</p>
+        <Outcomes verdict={report.trees_vs_logit} />
         <p className="text-xs text-slate-400 mt-2">
           “Better” and “worse” mean the 95% interval of the difference, resampling whole games, excludes zero.
         </p>
       </div>
     </div>
+  );
+}
+
+function Outcomes({ verdict }: { verdict: Verdict }) {
+  const entries = Object.entries(verdict.outcome) as [
+    keyof typeof METRIC_NAMES,
+    keyof typeof OUTCOMES,
+  ][];
+  return (
+    <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+      {entries.map(([metric, outcome]) => {
+        const { Icon, color, text } = OUTCOMES[outcome];
+        return (
+          <li key={metric} className="flex items-center gap-1.5">
+            <Icon className={`w-4 h-4 ${color}`} aria-hidden />
+            {METRIC_NAMES[metric]}: {text}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

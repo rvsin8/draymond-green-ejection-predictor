@@ -68,6 +68,18 @@ def verdict(result: dict, model: str, reference: str) -> dict:
     return {"model": model, "reference": reference, "outcome": outcome}
 
 
+def trees_vs_logit(test, target, cols, reps) -> dict:
+    """Direct paired test of the two full-feature models against each other."""
+    pair = {m: cols[m] for m in ("logit", "lightgbm")}
+    result = summarise(test, target, pair, "logit", reps)
+    return verdict(result, "lightgbm", "logit") | {
+        "diff": result["lightgbm"]["diff_vs_reference"],
+        "diff_ci95": {
+            k: v["diff_vs_reference_ci95"] for k, v in result["lightgbm"]["intervals"].items()
+        },
+    }
+
+
 def thresholds(valid, test, target, col) -> list[dict]:
     yv, pv = valid[f"y_{target}"].to_numpy(), valid[col].to_numpy()
     yt, pt = test[f"y_{target}"].to_numpy(), test[col].to_numpy()
@@ -196,6 +208,7 @@ def evaluate(
             },
         },
         "verdict": verdict(test_result, served, reference),
+        "trees_vs_logit": trees_vs_logit(test, target, cols, reps),
         "reliability": {m: metrics.reliability(yt, pt[m]) for m in pt},
         "thresholds": thresholds(valid, test, target, cols[served]),
         "by_season": by_season(scored, target, cols),

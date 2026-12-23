@@ -22,6 +22,16 @@ def _signed_ci(ci: list[float] | None, digits: int) -> str:
     return "reference" if ci is None else f"[{ci[0]:+.{digits}f}, {ci[1]:+.{digits}f}]"
 
 
+def _outcome_line(v: dict) -> str:
+    words = {"better": "better", "worse": "worse", "unclear": "no clear difference"}
+    parts = [
+        f"{word} on {', '.join(m for m, o in v['outcome'].items() if o == key)}"
+        for key, word in words.items()
+        if key in v["outcome"].values()
+    ]
+    return f"**`{v['model']}` vs `{v['reference']}`**, by 95% paired interval: {'; '.join(parts)}."
+
+
 def section(r: dict) -> list[str]:
     test, ref = r["test"]["models"], r["reference_model"]
     first = next(iter(test.values()))
@@ -45,19 +55,9 @@ def section(r: dict) -> list[str]:
             f"| {m['pr_auc']:.4f} [{ap[0]:.4f}, {ap[1]:.4f}] "
             f"| {m['roc_auc']:.3f} | {_fmt(m['ece'])} |"
         )
-    v = r["verdict"]
-    if v["outcome"]:
-        parts = [
-            f"{word} on {', '.join(m for m, o in v['outcome'].items() if o == key)}"
-            for key, word in (
-                ("better", "better"),
-                ("worse", "worse"),
-                ("unclear", "no clear difference"),
-            )
-            if key in v["outcome"].values()
-        ]
-        lines += ["", f"**`{v['model']}` vs `{ref}`** (95% interval excludes zero): "
-                  f"{'; '.join(parts)}."]  # fmt: skip
+    for v in (r["verdict"], r["trees_vs_logit"]):
+        if v["outcome"]:
+            lines += ["", _outcome_line(v)]
     lines += [
         "", "Alert thresholds, fixed on validation and applied to test:", "",
         "| Rule | Flagged | Correct | Precision [95% CI] | Recall |",

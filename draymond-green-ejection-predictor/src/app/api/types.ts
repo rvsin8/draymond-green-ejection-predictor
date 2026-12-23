@@ -174,6 +174,7 @@ export interface BacktestReport {
   test: { seasons: number[]; models: Record<string, TestMetrics> };
   test_frozen_split: { description: string; models: Record<string, PointMetrics> };
   verdict: Verdict;
+  trees_vs_logit: Verdict;
   reliability: Record<string, ReliabilityBin[]>;
   thresholds: {
     rule: string;

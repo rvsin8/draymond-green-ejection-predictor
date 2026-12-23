@@ -34,3 +34,34 @@ the predictions they adjust. With fewer than 50 past events the raw prediction i
 **Then** score the chosen variant once on 2021-22 to 2025-26 and report it whatever it shows,
 including any metric that gets worse. The gate is the same as before: the 95% interval of the ratio
 contains 1.
+
+---
+
+# Outcome
+
+Added after the run. The text above is unchanged.
+
+**The rule chose `raw` for both targets, so nothing in the app changed** and the test seasons were not
+scored again. Every candidate passed step 1, and every adjustment had a higher log loss than `raw`,
+though for the `daily` ones the difference is within noise. All numbers are in
+[`calibration.json`](../reports/verification/calibration.json).
+
+**The rule had a blind spot.** Step 1 pools 18 seasons, in which two opposite errors cancel. The
+unadjusted models predict about the right number of ejections or too many before 2010, and too few
+later:
+
+| Predicted/observed | 2003-07 | 2012-16 | 2013-17 | 2014-18 | 2015-19 | 2016-20 |
+|---|---|---|---|---|---|---|
+| Pregame, `raw` | 1.04 | 0.85 | 0.84 | 0.86 | 0.88 | 0.88 |
+| Pregame, `daily_80` | 1.00 | 0.96 | 1.00 | 0.99 | 1.01 | 1.00 |
+| In-game, `raw` | 1.02 | 0.90 | 0.87 | 0.86 | 0.87 | 0.86 |
+| In-game, `daily_80` | 1.00 | 0.97 | 0.99 | 0.99 | 1.01 | 1.00 |
+
+Columns are overlapping five-season blocks, by starting year of the season. The shortfall on the test
+seasons therefore continues one that was already visible before them.
+
+**What this suggests, but does not establish.** Updating the overall level after each game date
+(`daily_80`) removes the shortfall before 2021 and cuts the average error of a season's total from 24%
+to 16% (pregame) and from 25% to 19% (in-game). It was not adopted: preferring it means changing the
+rule after seeing the results. It has not been scored on the test seasons. A fair confirmation needs
+2026-27 games, which the source does not have yet.

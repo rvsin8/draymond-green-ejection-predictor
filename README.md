@@ -47,8 +47,10 @@ What did not hold up:
 - **The ejection models predict too few ejections.** Pregame they expected 334 and 388 happened (ratio
   0.86, 95% interval 0.75 to 0.97). In-game the ratio is 0.88 (0.77 to 0.999). Technicals (0.99) and
   flagrants (1.02) match overall. Single seasons drift much further for every target.
-  Another variant would have looked better here, but switching after seeing the test
-  seasons would make the test meaningless.
+  A fix was tried under a rule written down in advance, using only seasons before 2021-22, and the
+  rule kept the models as they are. It also showed that the shortfall goes back to about 2012-13.
+  Updating the risk level after every game date looks promising but is not in use; see
+  [the protocol and outcome](ml/verification/CALIBRATION_PROTOCOL.md).
 - **About 40% of the in-game log-loss gain comes from a weak baseline** that ignores who the player is.
   Against a baseline that knows the player, added after the fact, the model is still better on log loss
   and Brier, but its PR-AUC lead is no longer clear.

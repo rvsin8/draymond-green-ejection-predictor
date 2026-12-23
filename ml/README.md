@@ -179,6 +179,10 @@ uv run python verification/verify_metrics.py
 uv run python verification/verify_artifacts.py
 ```
 
+```bash
+uv run python verification/select_calibration.py
+```
+
 | Check | Result |
 |---|---|
 | Duplicates | none by player and game, or by player and date |
@@ -193,6 +197,7 @@ uv run python verification/verify_artifacts.py
 | Resampling players instead of games | two verdicts change, both logistic regression against the baseline on Brier: unclear becomes better |
 | Served tables | equal the stored predictions to the rounding used (4 digits, timelines 3) |
 | Second export | identical models and tables |
+| Recalibrating the ejection models | no adjustment chosen by the [rule fixed in advance](verification/CALIBRATION_PROTOCOL.md); the shortfall remains |
 
 The browser check opens every page at desktop and phone size against a running API that serves the
 built frontend. It fails on errors, missing labels, sideways scrolling, or a percentage the API did

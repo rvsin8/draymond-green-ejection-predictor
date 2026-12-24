@@ -1,0 +1,17 @@
+# Render blueprint for the prediction API: https://render.com/docs/blueprint-spec
+# Setup steps: docs/HOSTING.md
+services:
+  - type: web
+    name: nba-ejection-lab-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ml/Dockerfile
+    dockerContext: ./ml
+    buildFilter:
+      paths: [ml/**]
+    # Fails, and keeps the previous version live, if the models do not match their manifest.
+    healthCheckPath: /api/v1/health
+    envVars:
+      # Public, read-only, no cookies or keys: any site may read it, including deploy previews.
+      - key: EJECTION_LAB_CORS_ORIGINS
+        value: "*"

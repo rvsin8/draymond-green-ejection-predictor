@@ -1,0 +1,5 @@
+# Hashed byte for byte in ml/artifacts/manifest.json
+ml/artifacts/** -text
+ml/reports/** -text
+ml/data_manifest.json -text
+*.parquet binary

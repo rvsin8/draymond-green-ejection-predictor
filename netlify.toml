@@ -1,0 +1,12 @@
+# Netlify hosts only the frontend. The API runs elsewhere: docs/HOSTING.md
+[build]
+  base = "draymond-green-ejection-predictor"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Stop a production deploy that would have no working API. The live site stays as it was.
+[context.production]
+  command = "node scripts/require-api.mjs && npm run build"

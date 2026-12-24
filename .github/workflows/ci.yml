@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No dependencies, OS files or raw data in git
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(node_modules|\.venv|__pycache__)/|\.DS_Store$|^ml/data/' || true)
+          if [ -n "$bad" ]; then echo "$bad" | head; exit 1; fi
+
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: ml/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: Tests (parsers, leakage, models, validation, API)
+        run: uv run pytest -q
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ejection-lab ml
+      - name: Starts and answers within a 512 MB limit
+        run: |
+          docker run -d --name api --memory 512m --memory-swap 512m -e PORT=10000 -p 8000:10000 ejection-lab
+          for _ in $(seq 30); do curl -sf localhost:8000/api/v1/health && ok=1 && break; sleep 1; done
+          [ -n "$ok" ] || { docker logs api; exit 1; }
+          curl -sf 'localhost:8000/api/v1/players?q=draymond' | grep -q Green
+          curl -sf -H 'Content-Type: application/json' -d '{"player_id": 203110}' localhost:8000/api/v1/scenario/pregame
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: draymond-green-ejection-predictor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: draymond-green-ejection-predictor/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

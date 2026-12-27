@@ -1,0 +1,1156 @@
+{
+ "split": {
+  "smallest_gap_days_between_seasons": 72
+ },
+ "ejection": {
+  "n": 140306,
+  "positives": 388,
+  "models": {
+   "league_rate": {
+    "log_loss": 0.019086062839130984,
+    "brier": 0.0027579038672656264,
+    "pr_auc": 0.0026766747773588435,
+    "roc_auc": 0.492284490488759,
+    "slope": 0.013233510198587059,
+    "expected": 344.01229543443065,
+    "observed": 388
+   },
+   "player_rate": {
+    "log_loss": 0.018476940334833897,
+    "brier": 0.0027537799300474436,
+    "pr_auc": 0.006274785451200775,
+    "roc_auc": 0.673394324628726,
+    "slope": 0.8343341905137607,
+    "expected": 396.95750131342845,
+    "observed": 388
+   },
+   "player_eb": {
+    "log_loss": 0.018499260180416446,
+    "brier": 0.0027526081470499912,
+    "pr_auc": 0.007524705033427843,
+    "roc_auc": 0.6599640448462966,
+    "slope": 0.9312458470191348,
+    "expected": 355.9617730635706,
+    "observed": 388
+   },
+   "logit_context": {
+    "log_loss": 0.018825019790238522,
+    "brier": 0.0027565576618028896,
+    "pr_auc": 0.004222111179995735,
+    "roc_auc": 0.6171167191741024,
+    "slope": 1.0173653845890627,
+    "expected": 400.0719546392189,
+    "observed": 388
+   },
+   "logit": {
+    "log_loss": 0.017754531037295993,
+    "brier": 0.00275051283455199,
+    "pr_auc": 0.009310626022310458,
+    "roc_auc": 0.7715895783141319,
+    "slope": 0.9127608683882866,
+    "expected": 390.04291792609894,
+    "observed": 388
+   },
+   "logit_player": {
+    "log_loss": 0.018353974060161385,
+    "brier": 0.0027531222696307043,
+    "pr_auc": 0.008537909375935031,
+    "roc_auc": 0.6819661254463771,
+    "slope": 0.8795581224791789,
+    "expected": 421.8283001792782,
+    "observed": 388
+   },
+   "lightgbm": {
+    "log_loss": 0.017728864938040077,
+    "brier": 0.002749145323586504,
+    "pr_auc": 0.009488793717939682,
+    "roc_auc": 0.7696493678992836,
+    "slope": 0.9006899658628477,
+    "expected": 392.92859145999995,
+    "observed": 388
+   }
+  },
+  "comparisons": {
+   "lightgbm vs logit": {
+    "log_loss": {
+     "diff": -2.5666099255916563e-05,
+     "ci95": [
+      -0.00011617375745460358,
+      6.484155894276907e-05
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -0.00011316218507507439,
+      6.182998656323985e-05
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -0.00011744828188269221,
+      6.277132895465884e-05
+     ],
+     "reported_verdict": "unclear"
+    },
+    "brier": {
+     "diff": -1.3675109654860164e-06,
+     "ci95": [
+      -3.202337208923624e-06,
+      4.673152779515941e-07
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -2.9772892723031416e-06,
+      2.4226734133111153e-07
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -3.1249032756676615e-06,
+      4.812513870764397e-07
+     ],
+     "reported_verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": 0.00017816769562922427,
+     "ci95": [
+      -0.0010470740079035763,
+      0.001768621482756007
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -0.0005515429498318128,
+      0.004505899571689178
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -0.0009535274711197634,
+      0.001722373203247991
+     ],
+     "reported_verdict": "unclear"
+    }
+   },
+   "lightgbm vs player_eb": {
+    "log_loss": {
+     "diff": -0.0007703952423763691,
+     "ci95": [
+      -0.0010139164995945507,
+      -0.0005268739851581938
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0009817973054513168,
+      -0.0005589931793014279
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0010183612074955322,
+      -0.0005263644563782432
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -3.4628234634871517e-06,
+     "ci95": [
+      -6.204111641139235e-06,
+      -7.215352858357591e-07
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -6.228179678585362e-06,
+      -6.974672483896333e-07
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -6.322816040902734e-06,
+      -7.538827162929907e-07
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.001964088684511839,
+     "ci95": [
+      0.00019424466762791968,
+      0.004545434511973692
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.0011960313084105128,
+      0.006509340870470806
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -4.846350620779244e-06,
+      0.004409683642161383
+     ],
+     "reported_verdict": "unclear"
+    }
+   },
+   "logit vs player_eb": {
+    "log_loss": {
+     "diff": -0.0007447291431204525,
+     "ci95": [
+      -0.0009734915418840602,
+      -0.0005159667443568498
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0009440608610306596,
+      -0.0005453974252102505
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0009791657121812148,
+      -0.0005111892799082849
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -2.0953124980011353e-06,
+     "ci95": [
+      -5.228083068534415e-06,
+      1.0374580725314494e-06
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -4.566962142097392e-06,
+      3.7633714609442677e-07
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -5.291765600392597e-06,
+      1.0135456414397907e-06
+     ],
+     "reported_verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": 0.0017859209888826146,
+     "ci95": [
+      0.000309583529252645,
+      0.003904705910275581
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.001101634790033753,
+      0.0030606036242459174
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.00012683781956924028,
+      0.0037234905548533055
+     ],
+     "reported_verdict": "better"
+    }
+   },
+   "vs_without_update": {
+    "log_loss": {
+     "diff": 1.1789288264403563e-06,
+     "ci95": [
+      -6.843065551086188e-05,
+      7.078851316373251e-05
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -7.021948865940496e-05,
+      6.853009434669568e-05
+     ],
+     "reported_verdict": "unclear"
+    },
+    "brier": {
+     "diff": 5.908755554163286e-07,
+     "ci95": [
+      -4.461738581854549e-07,
+      1.6279249690180655e-06
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -4.813110280438965e-07,
+      1.5846660269994197e-06
+     ],
+     "reported_verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": -4.201968996928908e-05,
+     "ci95": [
+      -0.0006577675995727771,
+      0.0011830614529937074
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -0.0006321954292749745,
+      0.001159821544000852
+     ],
+     "reported_verdict": "unclear"
+    }
+   },
+   "vs_reference_with_update": {
+    "log_loss": {
+     "diff": -0.0007826557412867023,
+     "ci95": [
+      -0.0010072611900853986,
+      -0.0005580502924880078
+     ],
+     "verdict": "better",
+     "reported_ci95": [
+      -0.0010118869215432918,
+      -0.0005599270327490716
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -3.5480420427645883e-06,
+     "ci95": [
+      -6.052955416680883e-06,
+      -1.0431286688487842e-06
+     ],
+     "verdict": "better",
+     "reported_ci95": [
+      -6.233583219917877e-06,
+      -1.1133816948546544e-06
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.0017574038657165092,
+     "ci95": [
+      -0.0007555634323452475,
+      0.004119283927709583
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -0.0012456265432047935,
+      0.004093129899663093
+     ],
+     "reported_verdict": "unclear"
+    }
+   }
+  },
+  "borderline": [
+   "ejection: lightgbm vs player_eb pr_auc is better here, unclear reported"
+  ]
+ },
+ "technical": {
+  "n": 140306,
+  "positives": 4441,
+  "models": {
+   "league_rate": {
+    "log_loss": 0.1405168284665092,
+    "brier": 0.030655381064981484,
+    "pr_auc": 0.030683892269991492,
+    "roc_auc": 0.48960478430327914,
+    "slope": -0.46938945037192376,
+    "expected": 4599.7230778422345,
+    "observed": 4441
+   },
+   "player_rate": {
+    "log_loss": 0.13119814178533498,
+    "brier": 0.03000494347857739,
+    "pr_auc": 0.08979644091865338,
+    "roc_auc": 0.7498709176533759,
+    "slope": 0.9550496073556002,
+    "expected": 4603.66676779698,
+    "observed": 4441
+   },
+   "player_eb": {
+    "log_loss": 0.12801053637883494,
+    "brier": 0.029684877272904177,
+    "pr_auc": 0.09400615338468653,
+    "roc_auc": 0.745356294266466,
+    "slope": 0.9899359710161405,
+    "expected": 4608.55121905779,
+    "observed": 4441
+   },
+   "logit_context": {
+    "log_loss": 0.1388530143814928,
+    "brier": 0.030557207878431043,
+    "pr_auc": 0.04316553701259837,
+    "roc_auc": 0.5937682314141968,
+    "slope": 0.9604100060802974,
+    "expected": 4590.523590441494,
+    "observed": 4441
+   },
+   "logit": {
+    "log_loss": 0.12600419290507156,
+    "brier": 0.029583348972240665,
+    "pr_auc": 0.09832666982030275,
+    "roc_auc": 0.7657586014727968,
+    "slope": 0.9980522633424498,
+    "expected": 4544.902214857528,
+    "observed": 4441
+   },
+   "logit_player": {
+    "log_loss": 0.12924101944391847,
+    "brier": 0.029793809628104777,
+    "pr_auc": 0.09119445017972401,
+    "roc_auc": 0.7358805385291254,
+    "slope": 0.9937745685036681,
+    "expected": 4617.0620712432,
+    "observed": 4441
+   },
+   "lightgbm": {
+    "log_loss": 0.12524782056720496,
+    "brier": 0.029499847716380898,
+    "pr_auc": 0.10243420672955647,
+    "roc_auc": 0.7695428732043766,
+    "slope": 0.9986162399805371,
+    "expected": 4376.126154583577,
+    "observed": 4441
+   }
+  },
+  "comparisons": {
+   "lightgbm vs logit": {
+    "log_loss": {
+     "diff": -0.000756372337866601,
+     "ci95": [
+      -0.0009433690913865686,
+      -0.0005693755843465835
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0009743553916152973,
+      -0.0005383892841178548
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0009379015476376426,
+      -0.0005618363383060004
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -8.350125585976712e-05,
+     "ci95": [
+      -0.00010861169647008817,
+      -5.8390815249440535e-05
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0001223211757129269,
+      -4.468133600660179e-05
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.00010783255151104142,
+      -5.820135402630358e-05
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.004107536909253723,
+     "ci95": [
+      0.0026161164744993195,
+      0.005720866186497536
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.0022190032769515157,
+      0.0060681914345054174
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.002443452292898599,
+      0.005895336341161314
+     ],
+     "reported_verdict": "better"
+    }
+   },
+   "lightgbm vs player_eb": {
+    "log_loss": {
+     "diff": -0.0027627158116299844,
+     "ci95": [
+      -0.003143925208451282,
+      -0.0023815064148086226
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0031597495674752112,
+      -0.0023656820557846933
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0031427985235917494,
+      -0.002373324081757803
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -0.0001850295565232786,
+     "ci95": [
+      -0.00022678271273042277,
+      -0.0001432764003161407
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.00023342812096520298,
+      -0.0001366309920813605
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.000226481279643232,
+      -0.00014336713425791683
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.008428053344869943,
+     "ci95": [
+      0.005346380453621156,
+      0.011518169338600597
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.005984238043446355,
+      0.012092292767334057
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.0054547353865771935,
+      0.011470660326423753
+     ],
+     "reported_verdict": "better"
+    }
+   },
+   "logit vs player_eb": {
+    "log_loss": {
+     "diff": -0.0020063434737633834,
+     "ci95": [
+      -0.0023646117370444103,
+      -0.0016480752104823416
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.002374006747736328,
+      -0.001638680199790424
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.002360769566770271,
+      -0.001630454202595564
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -0.00010152830066351148,
+     "ci95": [
+      -0.00014771435490406497,
+      -5.534224642296976e-05
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0001492679028760795,
+      -5.378869845095522e-05
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.00014876527750871227,
+      -5.454136427442524e-05
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.00432051643561622,
+     "ci95": [
+      0.001504855415490011,
+      0.007273376887042097
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.001899888364963184,
+      0.007885043097335183
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.001445647362062685,
+      0.00728917675344102
+     ],
+     "reported_verdict": "better"
+    }
+   }
+  },
+  "borderline": []
+ },
+ "flagrant": {
+  "n": 140306,
+  "positives": 991,
+  "models": {
+   "league_rate": {
+    "log_loss": 0.042129172026877784,
+    "brier": 0.007014665773677723,
+    "pr_auc": 0.0064365312444161086,
+    "roc_auc": 0.46229059779410087,
+    "slope": -1.7931010537326548,
+    "expected": 934.8386914917778,
+    "observed": 991
+   },
+   "player_rate": {
+    "log_loss": 0.04164821339177879,
+    "brier": 0.007007891242882394,
+    "pr_auc": 0.009617103051174003,
+    "roc_auc": 0.5904137307547708,
+    "slope": 0.8474703441630028,
+    "expected": 964.5610042924507,
+    "observed": 991
+   },
+   "player_eb": {
+    "log_loss": 0.04141941700619574,
+    "brier": 0.007001591440350648,
+    "pr_auc": 0.012638439065876026,
+    "roc_auc": 0.6138973367347726,
+    "slope": 0.9631084973065788,
+    "expected": 1032.3212953236,
+    "observed": 991
+   },
+   "logit_context": {
+    "log_loss": 0.041993096916755394,
+    "brier": 0.007012452878308066,
+    "pr_auc": 0.008723026827952299,
+    "roc_auc": 0.5437003410770871,
+    "slope": 0.6303987532826196,
+    "expected": 876.5040613433692,
+    "observed": 991
+   },
+   "logit": {
+    "log_loss": 0.04073261461030582,
+    "brier": 0.006989568953570119,
+    "pr_auc": 0.015982270701256105,
+    "roc_auc": 0.6652867082499268,
+    "slope": 0.9660676619539988,
+    "expected": 1012.7941434214341,
+    "observed": 991
+   },
+   "logit_player": {
+    "log_loss": 0.041288358941359245,
+    "brier": 0.006998394249771278,
+    "pr_auc": 0.014477224897878721,
+    "roc_auc": 0.6215093940428505,
+    "slope": 0.9822345063355244,
+    "expected": 852.9948603757088,
+    "observed": 991
+   },
+   "lightgbm": {
+    "log_loss": 0.04076004182918572,
+    "brier": 0.006991049378634013,
+    "pr_auc": 0.015664204840996027,
+    "roc_auc": 0.6643842060872078,
+    "slope": 0.9549730559387855,
+    "expected": 1017.1414395508378,
+    "observed": 991
+   }
+  },
+  "comparisons": {
+   "lightgbm vs logit": {
+    "log_loss": {
+     "diff": 2.7427218879896853e-05,
+     "ci95": [
+      -4.954430071876114e-05,
+      0.00010439873847856797
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -5.013269443327873e-05,
+      0.00010498713219308556
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -4.9091160559746984e-05,
+      0.00010191901309964843
+     ],
+     "reported_verdict": "unclear"
+    },
+    "brier": {
+     "diff": 1.4804250638936894e-06,
+     "ci95": [
+      -9.369256993100588e-07,
+      3.897775827096316e-06
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -8.63991788761742e-07,
+      3.824841916547999e-06
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -8.73381685272123e-07,
+      3.861111462549445e-06
+     ],
+     "reported_verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": -0.00031806586026007777,
+     "ci95": [
+      -0.001661036375131489,
+      0.0017843481732091237
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -0.0012547998456279537,
+      0.0006059926220129412
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -0.001765880978723953,
+      0.0016824982272212723
+     ],
+     "reported_verdict": "unclear"
+    }
+   },
+   "lightgbm vs player_eb": {
+    "log_loss": {
+     "diff": -0.0006593751770100215,
+     "ci95": [
+      -0.0008416737584981117,
+      -0.00047707659552191607
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0008536434627259766,
+      -0.0004651068912940511
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0008416695045949192,
+      -0.0004842028532153595
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -1.0542061716634944e-05,
+     "ci95": [
+      -1.486770918527528e-05,
+      -6.216414247993514e-06
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -1.5973154928141928e-05,
+      -5.110968505126866e-06
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -1.5053039592435824e-05,
+      -6.473775466005106e-06
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.003025765775120001,
+     "ci95": [
+      0.0016307572347081256,
+      0.005965557633025834
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.001517714446897519,
+      0.006033046864928873
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.0016857101418564936,
+      0.005995739359601514
+     ],
+     "reported_verdict": "better"
+    }
+   },
+   "logit vs player_eb": {
+    "log_loss": {
+     "diff": -0.0006868023958899183,
+     "ci95": [
+      -0.0008766148804840283,
+      -0.0004969899112958064
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0008944635947397818,
+      -0.0004791411970400529
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0008750913222956401,
+      -0.0005033498302244656
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -1.2022486780528634e-05,
+     "ci95": [
+      -1.7529857966408965e-05,
+      -6.515115594646085e-06
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -1.883400910645441e-05,
+      -5.210964454600639e-06
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -1.7748975782824035e-05,
+      -6.815947443581825e-06
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.0033438316353800786,
+     "ci95": [
+      0.0019017936637326508,
+      0.00599467110090484
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.0016485558750407227,
+      0.006497030539171291
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.0018760394391781556,
+      0.0060916613526695775
+     ],
+     "reported_verdict": "better"
+    }
+   }
+  },
+  "borderline": []
+ },
+ "ejection_rest_of_game": {
+  "n": 830651,
+  "positives": 1815,
+  "models": {
+   "state_frequency": {
+    "log_loss": 0.015189989351007956,
+    "brier": 0.002177193530886581,
+    "pr_auc": 0.005305886494293142,
+    "roc_auc": 0.6322889299550325,
+    "slope": 1.0085409565179297,
+    "expected": 1740.6537819420796,
+    "observed": 1815
+   },
+   "logit": {
+    "log_loss": 0.014445817871656818,
+    "brier": 0.002175275341467543,
+    "pr_auc": 0.008229948588023254,
+    "roc_auc": 0.7787592282991527,
+    "slope": 0.9170784970608505,
+    "expected": 1838.9439750608399,
+    "observed": 1815
+   },
+   "lightgbm": {
+    "log_loss": 0.01440455920799468,
+    "brier": 0.002173657048344863,
+    "pr_auc": 0.008668824997017117,
+    "roc_auc": 0.7800305455423981,
+    "slope": 0.9011021009916158,
+    "expected": 1849.8052196540657,
+    "observed": 1815
+   }
+  },
+  "comparisons": {
+   "lightgbm vs logit": {
+    "log_loss": {
+     "diff": -4.125866366213801e-05,
+     "ci95": [
+      -0.00012039111556698375,
+      3.787378824271239e-05
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -0.00011798873051745658,
+      3.547140319318522e-05
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -0.00011817045031384316,
+      4.0227851455113934e-05
+     ],
+     "reported_verdict": "unclear"
+    },
+    "brier": {
+     "diff": -1.61829312267988e-06,
+     "ci95": [
+      -2.8582898506263432e-06,
+      -3.7829639473412397e-07
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -3.5603343238378953e-06,
+      3.237480784774281e-07
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -2.7937579308938886e-06,
+      -4.620293016125471e-07
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.0004388764089938626,
+     "ci95": [
+      -0.00022120247799437573,
+      0.0013328675200988105
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -0.00015111222177804296,
+      0.001512931401472369
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -0.00020159290150540256,
+      0.0012351302014953387
+     ],
+     "reported_verdict": "unclear"
+    }
+   },
+   "lightgbm vs state_frequency": {
+    "log_loss": {
+     "diff": -0.0007854301430132767,
+     "ci95": [
+      -0.001029429749594559,
+      -0.000541430536431997
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.0010537874504555323,
+      -0.0005170728355710238
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0010197634819647987,
+      -0.0005348245541469164
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -3.536482541717685e-06,
+     "ci95": [
+      -6.312983668291022e-06,
+      -7.599814151440515e-07
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -6.679012750332905e-06,
+      -3.9395233310216885e-07
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -6.307713775119232e-06,
+      -6.911824606099241e-07
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.0033629385027239746,
+     "ci95": [
+      0.0015789013714687964,
+      0.005340726411258756
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.0014701252279732998,
+      0.005657490901817645
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.0015741653737412601,
+      0.00535111585427692
+     ],
+     "reported_verdict": "better"
+    }
+   },
+   "logit vs state_frequency": {
+    "log_loss": {
+     "diff": -0.0007441714793511387,
+     "ci95": [
+      -0.0009632722416856757,
+      -0.0005250707170166086
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      -0.000983711901287627,
+      -0.0005046310574146574
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      -0.0009679889729624188,
+      -0.000515179925645348
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -1.918189419037805e-06,
+     "ci95": [
+      -4.785970218243198e-06,
+      9.495913801685929e-07
+     ],
+     "verdict": "unclear",
+     "ci95_player_clusters": [
+      -4.433041881723033e-06,
+      5.966630436484279e-07
+     ],
+     "verdict_player_clusters": "unclear",
+     "reported_ci95": [
+      -5.015383048360175e-06,
+      9.88900505953234e-07
+     ],
+     "reported_verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": 0.002924062093730112,
+     "ci95": [
+      0.0012294916289704197,
+      0.004632463211538112
+     ],
+     "verdict": "better",
+     "ci95_player_clusters": [
+      0.0012359478961166813,
+      0.004287944699327676
+     ],
+     "verdict_player_clusters": "better",
+     "reported_ci95": [
+      0.0012369102292006959,
+      0.004674411858032076
+     ],
+     "reported_verdict": "better"
+    }
+   },
+   "vs_without_update": {
+    "log_loss": {
+     "diff": 8.029702667885358e-06,
+     "ci95": [
+      -4.9494189721582544e-05,
+      6.5553595057345e-05
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -4.7066919372019344e-05,
+      6.391600368360438e-05
+     ],
+     "reported_verdict": "unclear"
+    },
+    "brier": {
+     "diff": 5.746590865112096e-07,
+     "ci95": [
+      -2.592671954999411e-07,
+      1.408585368522108e-06
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -2.5132383848195826e-07,
+      1.4104875561070934e-06
+     ],
+     "reported_verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": -0.0001645672692618793,
+     "ci95": [
+      -0.0006325288760028743,
+      0.0003318604548030628
+     ],
+     "verdict": "unclear",
+     "reported_ci95": [
+      -0.0005898663430127803,
+      0.0002965869382370007
+     ],
+     "reported_verdict": "unclear"
+    }
+   },
+   "vs_reference_with_update": {
+    "log_loss": {
+     "diff": -0.0008092752588747375,
+     "ci95": [
+      -0.001048288002094693,
+      -0.0005702625156547845
+     ],
+     "verdict": "better",
+     "reported_ci95": [
+      -0.001039862141818021,
+      -0.0005546060022968696
+     ],
+     "reported_verdict": "better"
+    },
+    "brier": {
+     "diff": -3.7130912899038283e-06,
+     "ci95": [
+      -6.399293261162512e-06,
+      -1.0268893186450282e-06
+     ],
+     "verdict": "better",
+     "reported_ci95": [
+      -6.454819334835414e-06,
+      -9.513826041624917e-07
+     ],
+     "reported_verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.0035968495183181645,
+     "ci95": [
+      0.00216055995169223,
+      0.005448848957286285
+     ],
+     "verdict": "better",
+     "reported_ci95": [
+      0.0021164349115078015,
+      0.005465512993899512
+     ],
+     "reported_verdict": "better"
+    }
+   }
+  },
+  "borderline": [],
+  "player_aware_baseline": {
+   "scores": {
+    "log_loss": 0.014870350208366115,
+    "brier": 0.0021776161607183304,
+    "pr_auc": 0.007574011771183811,
+    "roc_auc": 0.7117699966817284
+   },
+   "lightgbm vs player-aware": {
+    "log_loss": {
+     "diff": -0.00046579100037143564,
+     "ci95": [
+      -0.0006693479121212608,
+      -0.0002622340886216084
+     ],
+     "verdict": "better"
+    },
+    "brier": {
+     "diff": -3.959112373467296e-06,
+     "ci95": [
+      -6.981030296899592e-06,
+      -9.371944500350321e-07
+     ],
+     "verdict": "better"
+    },
+    "pr_auc": {
+     "diff": 0.001094813225833306,
+     "ci95": [
+      -0.0003081599849312304,
+      0.0025482432808524367
+     ],
+     "verdict": "unclear"
+    }
+   },
+   "logit vs player-aware": {
+    "log_loss": {
+     "diff": -0.00042453233670929763,
+     "ci95": [
+      -0.0006017075198779621,
+      -0.00024735715354063596
+     ],
+     "verdict": "better"
+    },
+    "brier": {
+     "diff": -2.340819250787416e-06,
+     "ci95": [
+      -4.8661401049942605e-06,
+      1.845016034201064e-07
+     ],
+     "verdict": "unclear"
+    },
+    "pr_auc": {
+     "diff": 0.0006559368168394435,
+     "ci95": [
+      -0.00061947907998382,
+      0.0017033227352956138
+     ],
+     "verdict": "unclear"
+    }
+   }
+  }
+ },
+ "failures": []
+}

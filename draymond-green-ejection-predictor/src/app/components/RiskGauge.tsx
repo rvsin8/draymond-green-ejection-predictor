@@ -22,7 +22,7 @@ export function RiskGauge({ probability }: RiskGaugeProps) {
         <path
           d="M 20 100 A 80 80 0 0 1 180 100"
           fill="none"
-          stroke="#e5e7eb"
+          stroke="#334155"
           strokeWidth="20"
           strokeLinecap="round"
         />
@@ -44,7 +44,7 @@ export function RiskGauge({ probability }: RiskGaugeProps) {
           y1="100"
           x2="100"
           y2="30"
-          stroke="#1f2937"
+          stroke="#e2e8f0"
           strokeWidth="3"
           strokeLinecap="round"
           initial={{ rotate: -90 }}
@@ -53,13 +53,13 @@ export function RiskGauge({ probability }: RiskGaugeProps) {
           style={{ transformOrigin: '100px 100px' }}
         />
         {/* Center dot */}
-        <circle cx="100" cy="100" r="6" fill="#1f2937" />
+        <circle cx="100" cy="100" r="6" fill="#e2e8f0" />
       </svg>
       
       {/* Percentage text */}
       <div className="text-center -mt-6">
-        <div className="text-4xl font-bold text-gray-900">{probability}%</div>
-        <div className="text-sm text-gray-500">Ejection Risk</div>
+        <div className="text-4xl font-bold text-white">{probability}%</div>
+        <div className="text-sm text-gray-400">Ejection Risk (mock)</div>
       </div>
     </div>
   );

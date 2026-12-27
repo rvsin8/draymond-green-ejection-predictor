@@ -1,0 +1,436 @@
+{
+ "duplicate_player_games": 0,
+ "duplicate_player_dates": 0,
+ "duplicate_raw_event_rows": 1414,
+ "ejections_from_text": {
+  "text": 2012,
+  "pipeline": 2008,
+  "pipeline_only": 2,
+  "text_only": 6,
+  "text_only_not_in_player_games": 6
+ },
+ "team_vs_play_by_play": {
+  "compared": 758134,
+  "mismatch": 0
+ },
+ "team_vs_shot_chart": {
+  "compared": 744871,
+  "mismatch": 0
+ },
+ "shooters_missing_from_player_games": 85,
+ "shooters_total": 744956,
+ "games_with_conflicting_dates": 0,
+ "dates_mismatch": 0,
+ "ids_with_several_names": [
+  [
+   202710,
+   [
+    "Jimmy Butler",
+    "Jimmy Butler III"
+   ]
+  ],
+  [
+   203493,
+   [
+    "Reggie Bullock",
+    "Reggie Bullock Jr."
+   ]
+  ],
+  [
+   1627751,
+   [
+    "Jakob Poeltl",
+    "Jakob P\u00f6ltl"
+   ]
+  ],
+  [
+   1628502,
+   [
+    "Nigel Hayes",
+    "Nigel Hayes-Davis"
+   ]
+  ],
+  [
+   1630231,
+   [
+    "KJ Martin",
+    "Kenyon Martin Jr."
+   ]
+  ],
+  [
+   1630288,
+   [
+    "Jeff Dowtin",
+    "Jeff Dowtin Jr."
+   ]
+  ],
+  [
+   1630527,
+   [
+    "Brandon Boston",
+    "Brandon Boston Jr."
+   ]
+  ],
+  [
+   1631116,
+   [
+    "Patrick Baldwin",
+    "Patrick Baldwin Jr."
+   ]
+  ],
+  [
+   1631466,
+   [
+    "Jeenathan Williams",
+    "Nate Williams"
+   ]
+  ],
+  [
+   1641854,
+   [
+    "Craig Porter",
+    "Craig Porter Jr."
+   ]
+  ],
+  [
+   1641998,
+   [
+    "Trey Jemison",
+    "Trey Jemison III"
+   ]
+  ],
+  [
+   1642259,
+   [
+    "Alex Sarr",
+    "Alexandre Sarr"
+   ]
+  ],
+  [
+   1642267,
+   [
+    "Bub Carrington",
+    "Carlton Carrington"
+   ]
+  ],
+  [
+   1642385,
+   [
+    "Cui Yongxi",
+    "Yongxi Cui"
+   ]
+  ]
+ ],
+ "display_name_not_in_sources": [
+  [
+   471,
+   null
+  ],
+  [
+   775,
+   null
+  ]
+ ],
+ "players_sharing_a_name": [
+  [
+   471,
+   null
+  ],
+  [
+   775,
+   null
+  ],
+  [
+   1585,
+   "Brandon Williams"
+  ],
+  [
+   1630314,
+   "Brandon Williams"
+  ],
+  [
+   293,
+   "Charles Smith"
+  ],
+  [
+   1520,
+   "Charles Smith"
+  ],
+  [
+   202419,
+   "Chris Johnson"
+  ],
+  [
+   203187,
+   "Chris Johnson"
+  ],
+  [
+   202874,
+   "Chris Wright"
+  ],
+  [
+   203203,
+   "Chris Wright"
+  ],
+  [
+   244,
+   "Dee Brown"
+  ],
+  [
+   200793,
+   "Dee Brown"
+  ],
+  [
+   779,
+   "Glen Rice"
+  ],
+  [
+   203318,
+   "Glen Rice"
+  ],
+  [
+   200766,
+   "Marcus Williams"
+  ],
+  [
+   201173,
+   "Marcus Williams"
+  ],
+  [
+   2229,
+   "Mike James"
+  ],
+  [
+   1628455,
+   "Mike James"
+  ],
+  [
+   121,
+   "Patrick Ewing"
+  ],
+  [
+   201607,
+   "Patrick Ewing"
+  ],
+  [
+   199,
+   "Reggie Williams"
+  ],
+  [
+   202130,
+   "Reggie Williams"
+  ],
+  [
+   120,
+   "Steven Smith"
+  ],
+  [
+   200848,
+   "Steven Smith"
+  ],
+  [
+   203183,
+   "Tony Mitchell"
+  ],
+  [
+   203502,
+   "Tony Mitchell"
+  ]
+ ],
+ "playoff_games_vs_published": {},
+ "playoff_series": {
+  "series": 375,
+  "with_gaps": 0,
+  "impossible_length": 0
+ },
+ "regular_games_per_team": {
+  "1998": [
+   50,
+   50
+  ],
+  "2011": [
+   66,
+   66
+  ],
+  "2012": [
+   81,
+   82
+  ],
+  "2019": [
+   64,
+   75
+  ],
+  "2020": [
+   72,
+   72
+  ]
+ },
+ "games_without_two_teams": 0,
+ "cdn_crosscheck": [
+  {
+   "season": 2020,
+   "player_games": 24918,
+   "in_cdn": 24918,
+   "ejections": 57,
+   "cdn_ejections": 54,
+   "only_ours": [
+    [
+     22000257,
+     1628367
+    ],
+    [
+     22000545,
+     1628378
+    ],
+    [
+     42000234,
+     203999
+    ]
+   ],
+   "only_cdn_entered": [],
+   "only_cdn_not_entered": 0,
+   "flagrant1": [
+    157,
+    157
+   ],
+   "flagrant2": [
+    16,
+    16
+   ],
+   "any_tech_rows_differ": 3
+  },
+  {
+   "season": 2021,
+   "player_games": 27930,
+   "in_cdn": 27929,
+   "ejections": 94,
+   "cdn_ejections": 93,
+   "only_ours": [
+    [
+     22100118,
+     1626158
+    ]
+   ],
+   "only_cdn_entered": [],
+   "only_cdn_not_entered": 0,
+   "flagrant1": [
+    188,
+    188
+   ],
+   "flagrant2": [
+    19,
+    19
+   ],
+   "any_tech_rows_differ": 2
+  },
+  {
+   "season": 2022,
+   "player_games": 27622,
+   "in_cdn": 27621,
+   "ejections": 78,
+   "cdn_ejections": 77,
+   "only_ours": [
+    [
+     22201036,
+     1630217
+    ]
+   ],
+   "only_cdn_entered": [],
+   "only_cdn_not_entered": 0,
+   "flagrant1": [
+    193,
+    193
+   ],
+   "flagrant2": [
+    17,
+    17
+   ],
+   "any_tech_rows_differ": 2
+  },
+  {
+   "season": 2023,
+   "player_games": 28086,
+   "in_cdn": 28086,
+   "ejections": 72,
+   "cdn_ejections": 72,
+   "only_ours": [
+    [
+     22300011,
+     1630256
+    ],
+    [
+     22300310,
+     1630191
+    ]
+   ],
+   "only_cdn_entered": [],
+   "only_cdn_not_entered": 2,
+   "flagrant1": [
+    125,
+    125
+   ],
+   "flagrant2": [
+    19,
+    19
+   ],
+   "any_tech_rows_differ": 0
+  },
+  {
+   "season": 2024,
+   "player_games": 28111,
+   "in_cdn": 28110,
+   "ejections": 82,
+   "cdn_ejections": 82,
+   "only_ours": [],
+   "only_cdn_entered": [],
+   "only_cdn_not_entered": 0,
+   "flagrant1": [
+    147,
+    147
+   ],
+   "flagrant2": [
+    20,
+    20
+   ],
+   "any_tech_rows_differ": 0
+  },
+  {
+   "season": 2025,
+   "player_games": 28568,
+   "in_cdn": 27988,
+   "ejections": 62,
+   "cdn_ejections": 60,
+   "only_ours": [
+    [
+     22500093,
+     1631105
+    ],
+    [
+     22500936,
+     1629660
+    ],
+    [
+     42500234,
+     1641705
+    ]
+   ],
+   "only_cdn_entered": [],
+   "only_cdn_not_entered": 1,
+   "flagrant1": [
+    250,
+    250
+   ],
+   "flagrant2": [
+    10,
+    10
+   ],
+   "any_tech_rows_differ": 2
+  }
+ ],
+ "cdn_rows_joined": 164652,
+ "two_flagrant1_without_ejection": {
+  "rows": 1,
+  "flagged": 0
+ },
+ "ejection_events": 2510
+}

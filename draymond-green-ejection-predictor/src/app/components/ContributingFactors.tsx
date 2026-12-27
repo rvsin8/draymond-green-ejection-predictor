@@ -1,75 +1,45 @@
-import { TrendingUp, TrendingDown, Radio, AlertTriangle, Calendar, Flame, Activity } from 'lucide-react';
-
-interface Factor {
-  label: string;
-  impact: number;
-  icon: 'radio' | 'alert' | 'calendar' | 'flame' | 'activity';
-}
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import { times } from '../lib/format';
 
 interface ContributingFactorsProps {
-  risk: number;
+  title: string;
+  subtitle: string;
+  factors: { label: string; multiplier: number }[];
 }
 
-export function ContributingFactors({ risk }: ContributingFactorsProps) {
-  const factors: Factor[] = [
-    { label: 'Referee Assignment', impact: risk > 50 ? 15 : -10, icon: 'radio' },
-    { label: 'Days Since Last Tech', impact: risk > 40 ? 12 : -8, icon: 'alert' },
-    { label: 'Rest Days', impact: -7, icon: 'calendar' },
-    { label: 'Matchup Tension', impact: risk > 60 ? 8 : -5, icon: 'flame' },
-    { label: 'Recent Trend', impact: risk > 55 ? 10 : -6, icon: 'activity' },
-  ];
-
-  const getIcon = (iconType: string) => {
-    const iconClass = "w-5 h-5";
-    switch (iconType) {
-      case 'radio':
-        return <Radio className={iconClass} />;
-      case 'alert':
-        return <AlertTriangle className={iconClass} />;
-      case 'calendar':
-        return <Calendar className={iconClass} />;
-      case 'flame':
-        return <Flame className={iconClass} />;
-      case 'activity':
-        return <Activity className={iconClass} />;
-      default:
-        return <Activity className={iconClass} />;
-    }
-  };
-
+/** Model attributions as odds multipliers: above 1 raises risk, below 1 lowers it. */
+export function ContributingFactors({ title, subtitle, factors }: ContributingFactorsProps) {
   return (
-    <div className="backdrop-blur-xl bg-white/5 rounded-[20px] p-6 border border-white/10 shadow-2xl">
-      <h3 className="text-xl font-bold text-white mb-6">Contributing Factors</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {factors.map((factor, index) => (
-          <div
-            key={index}
-            className="backdrop-blur-md bg-white/5 rounded-2xl p-5 border border-white/10 hover:bg-white/10 transition-all group"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div className={`p-2 rounded-xl ${
-                factor.impact > 0 ? 'bg-red-500/20 text-red-400' : 'bg-green-500/20 text-green-400'
-              }`}>
-                {getIcon(factor.icon)}
+    <section
+      aria-label={title}
+      className="backdrop-blur-xl bg-white/5 rounded-3xl p-5 md:p-6 border border-white/10 shadow-2xl"
+    >
+      <h2 className="text-lg font-bold text-white">{title}</h2>
+      <p className="text-sm text-slate-400 mt-0.5 mb-4">{subtitle}</p>
+      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {factors.map(({ label, multiplier }) => {
+          // Below 0.05 in either direction the displayed value rounds to 1.0x.
+          const flat = Math.abs(multiplier - 1) < 0.05;
+          const up = multiplier > 1;
+          const Icon = up ? TrendingUp : TrendingDown;
+          return (
+            <li key={label} className="bg-white/5 rounded-2xl p-4 border border-white/10">
+              <div className="flex items-start justify-between gap-2">
+                <span className="text-xs text-slate-300">{label}</span>
+                {!flat && (
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${up ? 'text-red-400' : 'text-green-400'}`}
+                    aria-label={up ? 'raises risk' : 'lowers risk'}
+                  />
+                )}
               </div>
-              {factor.impact > 0 ? (
-                <TrendingUp className="w-5 h-5 text-red-400" />
-              ) : (
-                <TrendingDown className="w-5 h-5 text-green-400" />
-              )}
-            </div>
-            <div className="text-xs text-gray-400 mb-2 font-medium">{factor.label}</div>
-            <div
-              className={`text-3xl font-bold ${
-                factor.impact > 0 ? 'text-red-400' : 'text-green-400'
-              }`}
-            >
-              {factor.impact > 0 ? '+' : ''}
-              {factor.impact}%
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+              <div className="text-xl font-semibold text-white mt-2">
+                {multiplier < 0.95 ? `${multiplier.toFixed(2)}×` : times(multiplier)}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

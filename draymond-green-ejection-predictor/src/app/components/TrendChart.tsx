@@ -20,7 +20,7 @@ export function TrendChart({ currentRisk }: TrendChartProps) {
 
   return (
     <div className="backdrop-blur-xl bg-white/5 rounded-[20px] p-6 border border-white/10 shadow-2xl">
-      <h3 className="text-xl font-bold text-white mb-6">10-Game Trend</h3>
+      <h3 className="text-xl font-bold text-white mb-6">10-Game Trend (mock)</h3>
       <ResponsiveContainer width="100%" height={240}>
         <LineChart data={trendData} margin={{ bottom: 25, left: 5, right: 5 }}>
           <defs>

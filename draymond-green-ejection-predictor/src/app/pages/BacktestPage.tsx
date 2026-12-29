@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { api, useApi } from '../api/client';
 import type { BacktestReport, ReliabilityBin, Target, Verdict } from '../api/types';
 import { DataTable, KindBadge, LoadState, Panel, StatTile, selectClass } from '../components/Panel';
+import { FrozenFilmRoom } from '../components/FrozenFilmRoom';
 import { GRID, INK_MUTED, SERIES, SURFACE, niceScale } from '../lib/chart';
 import { MODEL_LABELS, TARGET_LABELS, percent, seasonLabel, shortDate } from '../lib/format';
 
@@ -44,6 +45,7 @@ export function BacktestPage() {
         <LoadState state={report}>{(r) => <Headline report={r} />}</LoadState>
       </Panel>
       {report.data && <Details report={report.data} />}
+      {report.data && !report.loading && <FrozenFilmRoom />}
       <TopGames />
     </div>
   );

@@ -11,18 +11,18 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, Rectangle
+from matplotlib.patches import Rectangle
 
 ML = Path(__file__).resolve().parents[1]
 FRONT = ML.parent / "draymond-green-ejection-predictor"
 PIN = "94d89a80f329f586694c9ae6674deae6c246723405a6f2882f7d279fdc57e1e2"
-NIGHT = "#131e28"
-PANEL = "#202f39"
-WHITE = "#f8f4ea"
-MUTED = "#a7b5ba"
-ORANGE = "#ffac72"
-TEAL = "#9cd7c0"
-DIM = "#60737d"
+NIGHT = "#f5e8cc"
+PANEL = "#e8d6ae"
+WHITE = "#182324"
+MUTED = "#4f615b"
+ORANGE = "#9d330b"
+TEAL = "#185c59"
+DIM = "#99835f"
 TARGETS = [
     ("ejection", "Pregame ejection"),
     ("technical", "Pregame technical"),
@@ -59,9 +59,31 @@ def line(ax, y, color=DIM):
 
 
 def masthead(ax, no, title, deck):
-    ax.add_patch(Rectangle((0, 0), 1050, 10, color=ORANGE, lw=0))
-    text(ax, 36, 36, "EJECTION LAB  /  FILM ROOM", 11, ORANGE, "bold")
-    text(ax, 1014, 36, no + "   2021–22 TO 2025–26", 10, MUTED, ha="right")
+    # Coach's tabletop stat sheet: maple stock, printed film frame, numbered tab.
+    ax.add_patch(Rectangle((0, 0), 1050, 52, color=WHITE, lw=0))
+    ax.add_patch(Rectangle((36, 12), 95, 29, color=ORANGE, lw=0))
+    text(
+        ax,
+        83.5,
+        27,
+        "FRAME " + no,
+        10,
+        "#fff5df",
+        "bold",
+        ha="center",
+        fontfamily="DejaVu Sans Mono",
+    )
+    text(ax, 149, 27, "EJECTION LAB / BASKETBALL FILM ROOM", 11, "#fff5df", "bold")
+    text(
+        ax,
+        1014,
+        27,
+        "2021–22 TO 2025–26  ·  TEST RECORD",
+        10,
+        "#d6cbaa",
+        ha="right",
+        fontfamily="DejaVu Sans Mono",
+    )
     text(ax, 36, 82, title, 31, WHITE, "bold", fontfamily=["Barlow Condensed", "DejaVu Sans"])
     text(ax, 36, 119, deck, 11, MUTED)
     line(ax, 145)
@@ -101,28 +123,41 @@ def rare_events(all_reports):
     text(ax, 189, 238, f"of {row['n']:,} player-games", 14, MUTED)
     text(ax, 1010, 198, "BASE RATE PER 1,000", 9, MUTED, "bold", ha="right")
     text(ax, 995, 237, f"{1000 * row['positives'] / row['n']:.2f}", 29, TEAL, "bold", ha="right")
-    text(ax, 44, 305, "EVERY DOT IS ONE ALERT", 11, WHITE, "bold")
-    text(ax, 44, 328, "Arranged for counting, not sequence.", 10, MUTED)
+    text(ax, 44, 305, "EVERY MARK IS ONE ALERT", 11, WHITE, "bold")
+    text(ax, 44, 328, "Diamond: ejection. Dot: non-ejection. Not location or sequence.", 10, MUTED)
     # 20 columns on a shot-chart-like court panel. Dot count is exact.
     ax.add_patch(Rectangle((36, 350), 480, 263, edgecolor=DIM, fill=False, lw=0.7))
     cols, dx, dy = 20, 22.3, 12.5
-    for indexes, color in ((range(hits), ORANGE), (range(hits, n), DIM)):
+    for indexes, color, marker in ((range(hits), ORANGE, "D"), (range(hits, n), DIM, "o")):
         ax.scatter(
             [56 + (i % cols) * dx for i in indexes],
             [361 + (i // cols) * dy for i in indexes],
             s=28,
             c=color,
             edgecolors="none",
-            marker="o",
+            marker=marker,
         )
     text(ax, 551, 313, f"{n:,} alerted player-games", 17, WHITE, "bold")
     text(ax, 551, 342, "Threshold: top 0.1% on validation only", 10, MUTED)
-    ax.add_patch(Circle((562, 382), 7, facecolor=ORANGE, lw=0))
-    text(ax, 580, 382, f"{hits} ejections", 14, ORANGE, "bold")
-    ax.add_patch(Circle((562, 413), 7, facecolor=DIM, lw=0))
-    text(ax, 580, 413, f"{n - hits} non-ejections", 14, WHITE)
-    text(ax, 555, 469, f"{100 * alarm['precision']:.1f}%", 29, ORANGE, "bold")
-    text(ax, 700, 469, "precision", 13, MUTED)
+    # Scoreboard styling for the alarm decision tally; these are not game scores.
+    ax.add_patch(Rectangle((551, 365), 463, 83, facecolor=WHITE, lw=0))
+    text(
+        ax,
+        568,
+        378,
+        "ALERT TALLY · NOT GAME SCORE",
+        8.5,
+        "#d6cbaa",
+        "bold",
+        fontfamily="DejaVu Sans Mono",
+    )
+    text(ax, 568, 405, f"{hits:03d}", 25, "#efae75", "bold", fontfamily="DejaVu Sans Mono")
+    text(ax, 777, 405, f"{n - hits:03d}", 25, "#fff5df", "bold", fontfamily="DejaVu Sans Mono")
+    text(ax, 568, 431, f"{hits} ejections", 11, "#efae75", "bold")
+    text(ax, 777, 431, f"{n - hits} non-ejections", 11, "#fff5df")
+    ax.plot([756, 756], [389, 437], lw=0.7, color="#d6cbaa")
+    text(ax, 555, 480, f"{100 * alarm['precision']:.1f}%", 29, ORANGE, "bold")
+    text(ax, 700, 480, "precision", 13, MUTED)
     text(ax, 555, 525, f"{100 * alarm['recall']:.1f}%", 29, WHITE, "bold")
     text(ax, 700, 525, "recall of observed ejections", 13, MUTED)
     text(ax, 555, 575, "Most alerts were false positives.", 13, WHITE, "bold")
@@ -177,18 +212,30 @@ def loss_margin(all_reports):
             lw=2.3,
             solid_capstyle="round",
         )
-        ax.add_patch(Circle((scale(1000 * gain), y), 7, color=color, lw=0))
+        ax.scatter(
+            [scale(1000 * gain)],
+            [y],
+            s=85,
+            marker="D" if target in ("ejection", "ejection_rest_of_game") else "o",
+            color=color,
+            edgecolors="none",
+        )
         text(ax, 1010, y, f"{gain / reference * 100:.1f}%", 15, color, "bold", ha="right")
-        line(ax, y + 29, "#41545d")
+        line(ax, y + 29, DIM)
     text(ax, 1010, 178, "REL. GAIN", 10, MUTED, "bold", ha="right")
     text(
-        ax, 36, 489, "Dot: paired loss gain. Line: original game-clustered 95% interval.", 10, MUTED
+        ax,
+        36,
+        489,
+        "Mark: paired loss gain. Line: original game-clustered 95% interval.",
+        10,
+        MUTED,
     )
     text(
         ax,
         36,
         514,
-        "Orange: the ejection-level adjustment was chosen after test results were seen.",
+        "Diamond: the ejection-level adjustment was chosen after test results were seen.",
         10,
         ORANGE,
     )

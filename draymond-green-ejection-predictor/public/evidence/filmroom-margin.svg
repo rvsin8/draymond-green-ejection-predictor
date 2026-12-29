@@ -27,211 +27,212 @@ L 756 414
 L 756 0 
 L 0 0 
 z
-" style="fill: #131e28"/>
+" style="fill: #f5e8cc"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
     <path d="M 0 0 
 L 756 0 
-L 756 7.2 
-L 0 7.2 
+L 756 37.44 
+L 0 37.44 
 z
-" clip-path="url(#p6812b5096a)" style="fill: #ffac72"/>
+" clip-path="url(#p6812b5096a)" style="fill: #182324"/>
    </g>
    <g id="patch_3">
-    <path d="M 326.991237 168.48 
-C 328.327861 168.48 329.60992 169.011046 330.555056 169.956182 
-C 331.500191 170.901317 332.031237 172.183376 332.031237 173.52 
-C 332.031237 174.856624 331.500191 176.138683 330.555056 177.083818 
-C 329.60992 178.028954 328.327861 178.56 326.991237 178.56 
-C 325.654614 178.56 324.372555 178.028954 323.427419 177.083818 
-C 322.482284 176.138683 321.951237 174.856624 321.951237 173.52 
-C 321.951237 172.183376 322.482284 170.901317 323.427419 169.956182 
-C 324.372555 169.011046 325.654614 168.48 326.991237 168.48 
+    <path d="M 25.92 8.64 
+L 94.32 8.64 
+L 94.32 29.52 
+L 25.92 29.52 
 z
-" clip-path="url(#p6812b5096a)" style="fill: #ffac72"/>
+" clip-path="url(#p6812b5096a)" style="fill: #9d330b"/>
    </g>
-   <g id="patch_4">
-    <path d="M 567.47605 211.68 
-C 568.812673 211.68 570.094732 212.211046 571.039868 213.156182 
-C 571.985004 214.101317 572.51605 215.383376 572.51605 216.72 
-C 572.51605 218.056624 571.985004 219.338683 571.039868 220.283818 
-C 570.094732 221.228954 568.812673 221.76 567.47605 221.76 
-C 566.139426 221.76 564.857367 221.228954 563.912232 220.283818 
-C 562.967096 219.338683 562.43605 218.056624 562.43605 216.72 
-C 562.43605 215.383376 562.967096 214.101317 563.912232 213.156182 
-C 564.857367 212.211046 566.139426 211.68 567.47605 211.68 
+   <g id="PathCollection_1">
+    <path d="M 326.991237 180.039202 
+L 333.51044 173.52 
+L 326.991237 167.000798 
+L 320.472035 173.52 
 z
-" clip-path="url(#p6812b5096a)" style="fill: #9cd7c0"/>
+" clip-path="url(#p6812b5096a)" style="fill: #9d330b"/>
    </g>
-   <g id="patch_5">
-    <path d="M 316.901089 254.88 
-C 318.237713 254.88 319.519772 255.411046 320.464907 256.356182 
-C 321.410043 257.301317 321.941089 258.583376 321.941089 259.92 
-C 321.941089 261.256624 321.410043 262.538683 320.464907 263.483818 
-C 319.519772 264.428954 318.237713 264.96 316.901089 264.96 
-C 315.564466 264.96 314.282407 264.428954 313.337271 263.483818 
-C 312.392135 262.538683 311.861089 261.256624 311.861089 259.92 
-C 311.861089 258.583376 312.392135 257.301317 313.337271 256.356182 
-C 314.282407 255.411046 315.564466 254.88 316.901089 254.88 
+   <g id="PathCollection_2">
+    <path d="M 567.47605 221.329772 
+C 568.698576 221.329772 569.871195 220.844058 570.735651 219.979601 
+C 571.600107 219.115145 572.085822 217.942526 572.085822 216.72 
+C 572.085822 215.497474 571.600107 214.324855 570.735651 213.460399 
+C 569.871195 212.595942 568.698576 212.110228 567.47605 212.110228 
+C 566.253524 212.110228 565.080905 212.595942 564.216449 213.460399 
+C 563.351992 214.324855 562.866278 215.497474 562.866278 216.72 
+C 562.866278 217.942526 563.351992 219.115145 564.216449 219.979601 
+C 565.080905 220.844058 566.253524 221.329772 567.47605 221.329772 
 z
-" clip-path="url(#p6812b5096a)" style="fill: #9cd7c0"/>
+" clip-path="url(#p6812b5096a)" style="fill: #185c59"/>
    </g>
-   <g id="patch_6">
-    <path d="M 328.806038 298.08 
-C 330.142662 298.08 331.424721 298.611046 332.369857 299.556182 
-C 333.314992 300.501317 333.846038 301.783376 333.846038 303.12 
-C 333.846038 304.456624 333.314992 305.738683 332.369857 306.683818 
-C 331.424721 307.628954 330.142662 308.16 328.806038 308.16 
-C 327.469415 308.16 326.187356 307.628954 325.24222 306.683818 
-C 324.297085 305.738683 323.766038 304.456624 323.766038 303.12 
-C 323.766038 301.783376 324.297085 300.501317 325.24222 299.556182 
-C 326.187356 298.611046 327.469415 298.08 328.806038 298.08 
+   <g id="PathCollection_3">
+    <path d="M 316.901089 264.529772 
+C 318.123615 264.529772 319.296234 264.044058 320.16069 263.179601 
+C 321.025147 262.315145 321.510861 261.142526 321.510861 259.92 
+C 321.510861 258.697474 321.025147 257.524855 320.16069 256.660399 
+C 319.296234 255.795942 318.123615 255.310228 316.901089 255.310228 
+C 315.678563 255.310228 314.505944 255.795942 313.641488 256.660399 
+C 312.777032 257.524855 312.291317 258.697474 312.291317 259.92 
+C 312.291317 261.142526 312.777032 262.315145 313.641488 263.179601 
+C 314.505944 264.044058 315.678563 264.529772 316.901089 264.529772 
 z
-" clip-path="url(#p6812b5096a)" style="fill: #ffac72"/>
+" clip-path="url(#p6812b5096a)" style="fill: #185c59"/>
+   </g>
+   <g id="PathCollection_4">
+    <path d="M 328.806038 309.639202 
+L 335.325241 303.12 
+L 328.806038 296.600798 
+L 322.286836 303.12 
+z
+" clip-path="url(#p6812b5096a)" style="fill: #9d330b"/>
    </g>
    <g id="line2d_1">
     <path d="M 25.92 104.4 
 L 730.08 104.4 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #60737d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 234 148.32 
 L 234 328.32 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #60737d; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 354.705882 148.32 
 L 354.705882 328.32 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #60737d; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
     <path d="M 475.411765 148.32 
 L 475.411765 328.32 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #60737d; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
     <path d="M 596.117647 148.32 
 L 596.117647 328.32 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #60737d; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_6">
     <path d="M 297.535286 173.52 
 L 356.922188 173.52 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #ffac72; stroke-width: 2.3; stroke-linecap: round"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #9d330b; stroke-width: 2.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_7">
     <path d="M 25.92 194.4 
 L 730.08 194.4 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #41545d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_8">
     <path d="M 520.474177 216.72 
 L 613.354269 216.72 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #9cd7c0; stroke-width: 2.3; stroke-linecap: round"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #185c59; stroke-width: 2.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_9">
     <path d="M 25.92 237.6 
 L 730.08 237.6 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #41545d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_10">
     <path d="M 294.757285 259.92 
 L 339.62867 259.92 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #9cd7c0; stroke-width: 2.3; stroke-linecap: round"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #185c59; stroke-width: 2.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_11">
     <path d="M 25.92 280.8 
 L 730.08 280.8 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #41545d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_12">
     <path d="M 298.55647 303.12 
 L 357.091451 303.12 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #ffac72; stroke-width: 2.3; stroke-linecap: round"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #9d330b; stroke-width: 2.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_13">
     <path d="M 25.92 324 
 L 730.08 324 
-" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #41545d; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p6812b5096a)" style="fill: none; stroke: #99835f; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffac72" x="25.92" y="28.955312" transform="rotate(-0 25.92 28.955312)">EJECTION LAB  /  FILM ROOM</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #fff5df" x="60.12" y="22.199375" transform="rotate(-0 60.12 22.199375)">FRAME 02</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #a7b5ba" x="730.08" y="28.679375" transform="rotate(-0 730.08 28.679375)">02   2021–22 TO 2025–26</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #fff5df" x="107.28" y="22.475312" transform="rotate(-0 107.28 22.475312)">EJECTION LAB / BASKETBALL FILM ROOM</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 31px; font-family: 'Barlow Condensed', 'DejaVu Sans'; text-anchor: start; fill: #f8f4ea" x="25.92" y="67.146016" transform="rotate(-0 25.92 67.146016)">The models improved by small margins.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #d6cbaa" x="730.08" y="22.225937" transform="rotate(-0 730.08 22.225937)">2021–22 TO 2025–26  ·  TEST RECORD</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="88.715312" transform="rotate(-0 25.92 88.715312)">Paired historical test log-loss gain against the original reference.</text>
+    <text style="font-weight: 700; font-size: 31px; font-family: 'Barlow Condensed', 'DejaVu Sans'; text-anchor: start; fill: #182324" x="25.92" y="67.146016" transform="rotate(-0 25.92 67.146016)">The models improved by small margins.</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="130.919375" transform="rotate(-0 25.92 130.919375)">TARGET / MODEL</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="88.715312" transform="rotate(-0 25.92 88.715312)">Paired historical test log-loss gain against the original reference.</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="234" y="130.643437" transform="rotate(-0 234 130.643437)">REFERENCE LOSS − MODEL LOSS (×1,000)</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="130.919375" transform="rotate(-0 25.92 130.919375)">TARGET / MODEL</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a7b5ba" x="234" y="142.883437" transform="rotate(-0 234 142.883437)">0</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="234" y="130.643437" transform="rotate(-0 234 130.643437)">REFERENCE LOSS − MODEL LOSS (×1,000)</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a7b5ba" x="354.705882" y="142.883437" transform="rotate(-0 354.705882 142.883437)">1</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f615b" x="234" y="142.883437" transform="rotate(-0 234 142.883437)">0</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a7b5ba" x="475.411765" y="142.883437" transform="rotate(-0 475.411765 142.883437)">2</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f615b" x="354.705882" y="142.883437" transform="rotate(-0 354.705882 142.883437)">1</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a7b5ba" x="596.117647" y="142.883437" transform="rotate(-0 596.117647 142.883437)">3</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f615b" x="475.411765" y="142.883437" transform="rotate(-0 475.411765 142.883437)">2</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f8f4ea" x="25.92" y="170.304375" transform="rotate(-0 25.92 170.304375)">Pregame ejection</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f615b" x="596.117647" y="142.883437" transform="rotate(-0 596.117647 142.883437)">3</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="185.363438" transform="rotate(-0 25.92 185.363438)">Boosted trees vs Player history</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182324" x="25.92" y="170.304375" transform="rotate(-0 25.92 170.304375)">Pregame ejection</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #ffac72" x="727.2" y="177.659062" transform="rotate(-0 727.2 177.659062)">4.2%</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="185.363438" transform="rotate(-0 25.92 185.363438)">Boosted trees vs Player history</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f8f4ea" x="25.92" y="213.504375" transform="rotate(-0 25.92 213.504375)">Pregame technical</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9d330b" x="727.2" y="177.659062" transform="rotate(-0 727.2 177.659062)">4.2%</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="228.563437" transform="rotate(-0 25.92 228.563437)">Boosted trees vs Player history</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182324" x="25.92" y="213.504375" transform="rotate(-0 25.92 213.504375)">Pregame technical</text>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9cd7c0" x="727.2" y="220.859062" transform="rotate(-0 727.2 220.859062)">2.2%</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="228.563437" transform="rotate(-0 25.92 228.563437)">Boosted trees vs Player history</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f8f4ea" x="25.92" y="256.704375" transform="rotate(-0 25.92 256.704375)">Pregame flagrant</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #185c59" x="727.2" y="220.859062" transform="rotate(-0 727.2 220.859062)">2.2%</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="271.763438" transform="rotate(-0 25.92 271.763438)">Logistic regression vs Player history</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182324" x="25.92" y="256.704375" transform="rotate(-0 25.92 256.704375)">Pregame flagrant</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9cd7c0" x="727.2" y="264.059062" transform="rotate(-0 727.2 264.059062)">1.7%</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="271.763438" transform="rotate(-0 25.92 271.763438)">Logistic regression vs Player history</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #f8f4ea" x="25.92" y="299.904375" transform="rotate(-0 25.92 299.904375)">In-game ejection</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #185c59" x="727.2" y="264.059062" transform="rotate(-0 727.2 264.059062)">1.7%</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="314.963437" transform="rotate(-0 25.92 314.963437)">Boosted trees vs Game-state frequency</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182324" x="25.92" y="299.904375" transform="rotate(-0 25.92 299.904375)">In-game ejection</text>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #ffac72" x="727.2" y="307.259063" transform="rotate(-0 727.2 307.259063)">5.2%</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="314.963437" transform="rotate(-0 25.92 314.963437)">Boosted trees vs Game-state frequency</text>
    </g>
    <g id="text_23">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #a7b5ba" x="727.2" y="130.919375" transform="rotate(-0 727.2 130.919375)">REL. GAIN</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #9d330b" x="727.2" y="307.259063" transform="rotate(-0 727.2 307.259063)">5.2%</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="354.839375" transform="rotate(-0 25.92 354.839375)">Dot: paired loss gain. Line: original game-clustered 95% interval.</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4f615b" x="727.2" y="130.919375" transform="rotate(-0 727.2 130.919375)">REL. GAIN</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffac72" x="25.92" y="372.839375" transform="rotate(-0 25.92 372.839375)">Orange: the ejection-level adjustment was chosen after test results were seen.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="354.839375" transform="rotate(-0 25.92 354.839375)">Mark: paired loss gain. Line: original game-clustered 95% interval.</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #a7b5ba" x="25.92" y="391.559375" transform="rotate(-0 25.92 391.559375)">These are original historical reference comparisons, not a new-season or causal result.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9d330b" x="25.92" y="372.839375" transform="rotate(-0 25.92 372.839375)">Diamond: the ejection-level adjustment was chosen after test results were seen.</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f615b" x="25.92" y="391.559375" transform="rotate(-0 25.92 391.559375)">These are original historical reference comparisons, not a new-season or causal result.</text>
    </g>
   </g>
  </g>

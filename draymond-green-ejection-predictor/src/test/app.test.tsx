@@ -74,6 +74,20 @@ describe('provenance labelling', () => {
     expect(screen.getByText(/0\.71 times/)).toHaveTextContent(/repeat test, not fresh proof/);
   });
 
+  it('labels the original frozen film-room figures separately from the API report', async () => {
+    open('/backtest');
+    expect(await screen.findByRole('heading', { name: 'The evidence film room' })).toBeInTheDocument();
+    expect(screen.getByText(/Published aggregate figures from the committed snapshot/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open Rare events make poor alarms as a larger image' })).toHaveAttribute('href', '/evidence/filmroom-alerts.svg');
+  });
+
+  it('does not display the film-room figures while the API is unavailable', async () => {
+    online = false;
+    open('/backtest');
+    expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent('not reachable');
+    expect(screen.queryByRole('heading', { name: 'The evidence film room' })).not.toBeInTheDocument();
+  });
+
   it('labels scenarios as hypothetical', async () => {
     open('/scenario');
     expect(screen.getByText(/Hypothetical scenario, not a live forecast/)).toBeInTheDocument();

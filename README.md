@@ -11,6 +11,16 @@ as mock. Everything else comes from recorded games.
 seasons would have given. The Scenarios page answers what-if questions. Neither uses current
 schedules, injuries or lineups.
 
+## The evidence film room
+
+An original graphical reading of the published test results. The first visual shows exact rare-event alert counts; the second uses the original paired loss intervals. These are archived figures, not a live feed or a new result.
+
+![Frozen ejection alert decisions: 388 of 140,306 player-games had an ejection; 10 of 362 alerts were correct](draymond-green-ejection-predictor/public/evidence/filmroom-alerts.svg)
+
+![Historical paired log loss gain for four served models against their own original reference, with 95 percent intervals](draymond-green-ejection-predictor/public/evidence/filmroom-margin.svg)
+
+[Exact values, limits, and figure reproduction](ml/verification/FILMROOM.md).
+
 ## What the backtest shows
 
 Every number is out of sample: the 2021-22 to 2025-26 seasons, each predicted by models trained only

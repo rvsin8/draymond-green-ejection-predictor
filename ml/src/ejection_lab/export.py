@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import platform
 import shutil
@@ -23,6 +22,8 @@ from .features import (
     eligible,
     league_priors,
 )
+from .manifest_integrity import ArtifactMismatch as ArtifactMismatch
+from .manifest_integrity import file_digest, required_paths, verify_before_loading
 from .models import LightGBM, Logit, Platt, build_model, sigmoid
 from .tune import load_tuned
 
@@ -116,10 +117,6 @@ def export_scenario_model(rows: pl.DataFrame, preds: pl.DataFrame, report: dict)
 # --------------------------------------------------------------------------
 # Manifest: ties models, tables and reports to one data version
 # --------------------------------------------------------------------------
-class ArtifactMismatch(RuntimeError):
-    """Models, tables and reports on disk were not produced together."""
-
-
 def _digests() -> dict[str, str]:
     files = {f"artifacts/{p.relative_to(config.ARTIFACT_DIR).as_posix()}": p
              for p in config.ARTIFACT_DIR.rglob("*") if p.is_file()}  # fmt: skip
@@ -129,7 +126,7 @@ def _digests() -> dict[str, str]:
         reports += (config.REPORT_DIR / folder).glob("*.json")
     files |= {f"reports/{p.relative_to(config.REPORT_DIR).as_posix()}": p for p in reports}
     files["data_manifest.json"] = config.MANIFEST_PATH
-    return {k: hashlib.sha256(files[k].read_bytes()).hexdigest() for k in sorted(files)}
+    return {k: file_digest(files[k]) for k in sorted(files)}
 
 
 def write_manifest() -> None:
@@ -148,21 +145,32 @@ def write_manifest() -> None:
 
 def check_manifest() -> dict:
     """Return the manifest, or raise if any file or setting has drifted from it."""
-    path = config.ARTIFACT_DIR / "manifest.json"
-    if not path.exists():
-        raise ArtifactMismatch(f"{path} is missing; run `ejection-lab export`")
-    manifest = json.loads(path.read_text())
-    now = _digests()
-    problems = [k for k in now.keys() | manifest["sha256"].keys()
-                if now.get(k) != manifest["sha256"].get(k)]  # fmt: skip
-    expected = {
-        "package_version": __version__,
-        "data": {"repository": config.UPSTREAM_REPO, "commit": config.UPSTREAM_COMMIT},
-        "test_seasons": list(config.TEST_SEASONS),
-    }
-    problems += [k for k, v in expected.items() if manifest[k] != v]
+    manifest = verify_before_loading(
+        config.ARTIFACT_DIR / "manifest.json",
+        expected={
+            "package_version": __version__,
+            "data": {"repository": config.UPSTREAM_REPO, "commit": config.UPSTREAM_COMMIT},
+            "seasons": [config.FIRST_SEASON, config.LAST_SEASON],
+            "test_seasons": list(config.TEST_SEASONS),
+            "seed": config.SEED,
+        },
+        required=required_paths(ALL_TARGETS),
+        actual_digests=_digests,
+    )
+    problems = []
     for target in ALL_TARGETS:
-        model = ServedModel.load(target)
+        # A missing tree must not be parsed (or silently omitted from the package).
+        try:
+            spec = json.loads((config.ARTIFACT_DIR / "models" / f"{target}.json").read_text())
+            if not isinstance(spec, dict) or spec.get("family") not in ("lightgbm", "logit"):
+                raise ArtifactMismatch(f"{target}: unknown model family")
+            if spec["family"] == "lightgbm" and (
+                f"artifacts/models/{target}.lgb.txt" not in manifest["sha256"]
+            ):
+                raise ArtifactMismatch(f"{target}: missing LightGBM tree digest")
+            model = ServedModel.load(target)
+        except (OSError, ValueError, KeyError, lgb.basic.LightGBMError) as exc:
+            raise ArtifactMismatch(f"{target}: invalid model artifact: {exc}") from exc
         features = INGAME_FEATURES if target == config.INGAME_TARGET else PREGAME_FEATURES
         if model.features != features or model.spec["target"] != target:
             problems.append(f"{target}: features differ from the code")

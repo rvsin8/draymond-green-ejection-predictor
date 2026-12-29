@@ -231,3 +231,21 @@ def test_only_ejection_models_use_the_daily_update_and_say_so():
         assert not report["variant_columns"][report["reference_model"]].startswith("day_")
         if updated:
             assert report["daily_update"]["chosen_after_test_results_were_known"]
+
+
+def test_corrupted_package_is_refused_before_models_or_tables_parse(tmp_path, monkeypatch):
+    """A corrupt native artifact must not reach the parsers even at startup."""
+    from ejection_lab.export import ServedModel
+
+    copy = tmp_path / "artifacts"
+    shutil.copytree(config.ARTIFACT_DIR, copy)
+    monkeypatch.setattr(config, "ARTIFACT_DIR", copy)
+    (copy / "models/ejection.lgb.txt").write_text("not a LightGBM model")
+
+    def unsafe(*args, **kwargs):
+        pytest.fail("corrupted package reached a native parser")
+
+    monkeypatch.setattr(ServedModel, "load", unsafe)
+    monkeypatch.setattr(pl, "read_parquet", unsafe)
+    with pytest.raises(ArtifactMismatch, match=r"ejection\.lgb\.txt"):
+        api_module.Store()

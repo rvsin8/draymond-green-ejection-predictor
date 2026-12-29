@@ -83,6 +83,8 @@ class Store:
         tables = config.ARTIFACT_DIR / "tables"
         if not tables.exists():
             raise RuntimeError(f"No artifacts in {config.ARTIFACT_DIR}. Run `ejection-lab export`.")
+        # Hash and verify the frozen package before parsing large serving tables.
+        self.manifest = check_manifest()
         read = lambda n: pl.read_parquet(tables / f"{n}.parquet")  # noqa: E731
         self.games, self.timelines = read("player_games"), read("timelines")
         self.events, self.seasons = read("events"), read("player_seasons")
@@ -90,7 +92,6 @@ class Store:
         self.players = read("players").with_columns(
             pl.col("name").map_elements(_fold, return_dtype=pl.String).alias("search")
         )
-        self.manifest = check_manifest()
         reports = config.REPORT_DIR
         self.metrics = {
             t: json.loads((reports / "metrics" / f"{t}.json").read_text()) for t in ALL_TARGETS

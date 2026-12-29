@@ -1,0 +1,214 @@
+{
+  "manifest_sha256": "94d89a80f329f586694c9ae6674deae6c246723405a6f2882f7d279fdc57e1e2",
+  "artifact_count": 24,
+  "test_seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "library_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "25.0.1"
+  },
+  "scope": "frozen serving rows only; no new training or independent season evaluation",
+  "results": {
+    "ejection": {
+      "model": "lightgbm",
+      "n": 140306,
+      "positives": 388,
+      "scores": {
+        "log_loss": {
+          "served_rounded": 0.017728831762714593,
+          "reported_unrounded": 0.017728864938040077,
+          "rounding_bound": [
+            0.017727738539718988,
+            0.01772992513446618
+          ]
+        },
+        "brier": {
+          "served_rounded": 0.002749144920292718,
+          "reported_unrounded": 0.002749145323586504,
+          "rounding_bound": [
+            0.002749127443645712,
+            0.0027491623998661145
+          ]
+        },
+        "pr_auc": {
+          "served_rounded": 0.00948559619937793,
+          "reported_unrounded": 0.009488793717939679,
+          "rounding_bound": [
+            0.009484242208313957,
+            0.009499661932859216
+          ]
+        },
+        "roc_auc": {
+          "served_rounded": 0.7696515783250366,
+          "reported_unrounded": 0.7696493678992836,
+          "rounding_bound": [
+            0.7696164417656705,
+            0.7696867148844029
+          ]
+        }
+      }
+    },
+    "technical": {
+      "model": "lightgbm",
+      "n": 140306,
+      "positives": 4441,
+      "scores": {
+        "log_loss": {
+          "served_rounded": 0.1252478357984843,
+          "reported_unrounded": 0.12524782056720496,
+          "rounding_bound": [
+            0.1252359686013103,
+            0.1252597047984548
+          ]
+        },
+        "brier": {
+          "served_rounded": 0.029499844097742197,
+          "reported_unrounded": 0.029499847716380898,
+          "rounding_bound": [
+            0.029498205417842063,
+            0.029501483066368867
+          ]
+        },
+        "pr_auc": {
+          "served_rounded": 0.10241652886812176,
+          "reported_unrounded": 0.10243420672955644,
+          "rounding_bound": [
+            0.1023768041054122,
+            0.10252851373863323
+          ]
+        },
+        "roc_auc": {
+          "served_rounded": 0.7695423876037326,
+          "reported_unrounded": 0.7695428732043766,
+          "rounding_bound": [
+            0.769505849055614,
+            0.7695789261518512
+          ]
+        }
+      }
+    },
+    "flagrant": {
+      "model": "logit",
+      "n": 140306,
+      "positives": 991,
+      "scores": {
+        "log_loss": {
+          "served_rounded": 0.040732645113236314,
+          "reported_unrounded": 0.04073261461030582,
+          "rounding_bound": [
+            0.04072996066935241,
+            0.04073532993888028
+          ]
+        },
+        "brier": {
+          "served_rounded": 0.006989569667054818,
+          "reported_unrounded": 0.006989568953570119,
+          "rounding_bound": [
+            0.006989504518233832,
+            0.006989634825884905
+          ]
+        },
+        "pr_auc": {
+          "served_rounded": 0.015979253073392402,
+          "reported_unrounded": 0.015982270701256105,
+          "rounding_bound": [
+            0.015973826799167937,
+            0.015996230002669403
+          ]
+        },
+        "roc_auc": {
+          "served_rounded": 0.6652855203706269,
+          "reported_unrounded": 0.6652867082499268,
+          "rounding_bound": [
+            0.6652236999448758,
+            0.6653473407963781
+          ]
+        }
+      }
+    },
+    "ejection_baseline": {
+      "model": "player_eb",
+      "n": 140306,
+      "positives": 388,
+      "scores": {
+        "log_loss": {
+          "served_rounded": 0.018499270942111866,
+          "reported_unrounded": 0.018499260180416446,
+          "rounding_bound": [
+            0.018498226903320952,
+            0.018500315128753043
+          ]
+        },
+        "brier": {
+          "served_rounded": 0.0027526080349828327,
+          "reported_unrounded": 0.0027526081470499912,
+          "rounding_bound": [
+            0.002752599709106639,
+            0.0027526163619371866
+          ]
+        },
+        "pr_auc": {
+          "served_rounded": 0.007523273649951444,
+          "reported_unrounded": 0.007524705033427844,
+          "rounding_bound": [
+            0.007520673907534102,
+            0.007532409514525321
+          ]
+        },
+        "roc_auc": {
+          "served_rounded": 0.6599652421602462,
+          "reported_unrounded": 0.6599640448462966,
+          "rounding_bound": [
+            0.6598369361553889,
+            0.6600935481651035
+          ]
+        }
+      }
+    },
+    "ejection_rest_of_game": {
+      "model": "lightgbm",
+      "n": 830651,
+      "positives": 1815,
+      "scores": {
+        "log_loss": {
+          "served_rounded": 0.014404639123972666,
+          "reported_unrounded": 0.014404559207994683,
+          "rounding_bound": [
+            0.014396032525910572,
+            0.014413257426180609
+          ]
+        },
+        "brier": {
+          "served_rounded": 0.0021736567970800716,
+          "reported_unrounded": 0.002173657048344863,
+          "rounding_bound": [
+            0.002173536905575112,
+            0.002173776877816733
+          ]
+        },
+        "pr_auc": {
+          "served_rounded": 0.008655447465933391,
+          "reported_unrounded": 0.008668824997017115,
+          "rounding_bound": [
+            0.008628069181206108,
+            0.0087308433560911
+          ]
+        },
+        "roc_auc": {
+          "served_rounded": 0.7800183491423539,
+          "reported_unrounded": 0.780030545542398,
+          "rounding_bound": [
+            0.7796546697431574,
+            0.7803820285415504
+          ]
+        }
+      }
+    }
+  }
+}

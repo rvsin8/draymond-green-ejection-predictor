@@ -145,6 +145,31 @@ optimistic. The test seasons are not affected.
 
 ## Verification
 
+### Frozen serving snapshot — no training or raw-data download
+
+The independent [serving replay](verification/verify_served_snapshot.py) reads the committed Parquet tables
+through PyArrow and recomputes the held-out denominators, log loss, Brier score,
+average precision and ROC-AUC for all four served models and the committed ejection baseline.
+It pins the original artifact manifest, verifies all 24 files, checks unique
+player-game/timeline keys and rejects any test checkpoint at or after ejection.
+Reported original scores must lie inside the mathematical intervals allowed by their
+decimal-rounded probabilities (four significant figures pregame, three in-game)
+and all possible rankings within tied scores.
+
+```sh
+# from ml/, with a separately isolated Python environment
+python -m pip install -r verification/requirements-serving.txt
+python -B -m unittest discover -s verification -p test_verify_served_snapshot.py
+python -B verification/verify_served_snapshot.py --output /tmp/serving-replay.json
+```
+
+The [frozen replay result](reports/verification/served_snapshot.json) records
+all 20 metric comparisons, the original manifest SHA-256 and independently read
+denominators. This is not a new season, retraining, a baseline victory claim,
+or substitute for the raw-source/leakage verification below.
+
+### Full rebuild and source verification
+
 The scripts in `verification/` check the results without trusting the code that made them. Their
 output is in [`reports/verification/`](reports/verification). They need the rebuilt `data/` directory
 and the source archives, so CI does not run them. From this directory, get the archives (about 460 MB,

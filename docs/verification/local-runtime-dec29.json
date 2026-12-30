@@ -1,0 +1,18 @@
+/Users/rav/.zprofile:8: no such file or directory: /Users/rav/.rbenv/bin/rbenv
+{
+  "scope": "private loopback unified production frontend and frozen read-only API; desktop plus phone viewport emulation; no live forecast, training or hosted deployment",
+  "browser": "159.0.8154.113",
+  "checks": [
+    "actual root player profile and explicit historical-only disclaimer",
+    "season change retrieves actual recorded backtest rows",
+    "all four frozen target tabs independently fetch correct historical study reports",
+    "both actual filmroom SVGs load and served bytes match committed files",
+    "actual data-quality page shows recorded coverage denominator",
+    "prototype clearly identified as made up, not model or live data",
+    "390px backtest layout and evidence SVG load without document overflow",
+    "actual unavailable-API state refuses stale or fabricated evidence/placeholder predictions",
+    "zero uncaught browser JS errors"
+  ],
+  "errors": [],
+  "pass": true
+}

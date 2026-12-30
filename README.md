@@ -164,3 +164,7 @@ metrics and artifacts are in [`ml/README.md`](ml/README.md#verification).
 - [`ml/`](ml/README.md): data pipeline, models, evaluation, API
 - [`draymond-green-ejection-predictor/`](draymond-green-ejection-predictor/README.md): React frontend
 - `.github/workflows/ci.yml`: CI
+
+## Local production runtime verification
+
+[Private loopback production browser evidence](docs/verification/LOCAL_RUNTIME_DEC29.md): all nine focused checks passed on ARM64 macOS, including actual archived report retrieval and unavailable-API behavior. This is not live or hosted validation.

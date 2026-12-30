@@ -23,9 +23,10 @@ An original graphical reading of the published test results. The first visual sh
 
 ## What the backtest shows
 
-Every number is out of sample: the 2021-22 to 2025-26 seasons, each predicted by models trained only
-on earlier seasons. Models and settings were chosen on 2018-19 to 2020-21, except the daily update
-described below. The baseline is the
+The frozen backtest covers 2021-22 through 2025-26; each season is predicted by models trained only
+on earlier seasons. Model settings were chosen on 2018-19 through 2020-21. The later daily level
+correction was chosen after reviewing backtest outcomes and is a post-hoc repeat evaluation, not
+an untouched holdout. The baseline is the
 player's own past rate pulled toward the league average; in-game, it is the past frequency for the
 same clock, technicals and flagrants. Lower is better for log loss and Brier, higher for PR-AUC.
 
@@ -61,7 +62,7 @@ What did not hold up:
   A selection rule fixed in advance on older seasons rejected every correction. The project owner then
   chose one anyway: after every game date, the overall level is re-centred using earlier results. The
   ratios are now 1.01 (0.89 to 1.14) and 1.02 (0.89 to 1.15). This is a repeat test, not fresh proof;
-  only 2026-27 games can give that. Technicals (0.99) and flagrants (1.02) needed no correction.
+  a new, frozen evaluation on later seasons is required. Technicals (0.99) and flagrants (1.02) needed no correction.
 - **The update fixes totals, not accuracy.** Log loss, Brier and PR-AUC show no clear change. All
   three are very slightly worse, enough that the pregame PR-AUC lead over the baseline is no longer
   clear. The full story is in [the protocol](ml/verification/CALIBRATION_PROTOCOL.md).
@@ -77,7 +78,7 @@ are in [`ml/reports/RESULTS.md`](ml/reports/RESULTS.md).
 | In the app | Source |
 |---|---|
 | Past-game risk and in-game timelines | Stored backtest predictions from models trained on earlier seasons, with the ejection level updated from earlier game dates. Those per-season models are not committed; a rebuild recreates them. |
-| Scenarios | The four models in `ml/artifacts/models`, trained through 2025-26, with the ejection level as of the last game. No later season exists yet to score them on, so the results above describe the method, not these exact files. |
+| Scenarios | The four models in `ml/artifacts/models`, trained through 2025-26, with the ejection level as of the last game. No later-season evaluation of these exact artifacts is included, so the results above describe the method, not these exact files. |
 | "Estimated ejection rate" on Players and Compare | A statistic: the career rate pulled toward the league average. Not a trained model. |
 | Backtest and Data quality | `ml/reports` |
 | Prototype (mock) | Invented numbers from the original design, marked "MOCK DATA" on the page and in its pop-up |
